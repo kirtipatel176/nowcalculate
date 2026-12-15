@@ -1,0 +1,87 @@
+{
+  "emiGoldenCases": [
+    {
+      "name": "Case 1: 100,000 at 12% for 12 months",
+      "input": {
+        "loanAmount": 100000,
+        "annualRatePercent": 12,
+        "tenureValue": 12,
+        "tenureUnit": "months"
+      },
+      "expectedMonthlyEmi": 8884.88,
+      "tolerance": 0.02
+    },
+    {
+      "name": "Case 2: 1,200,000 at 0% for 120 months",
+      "input": {
+        "loanAmount": 1200000,
+        "annualRatePercent": 0,
+        "tenureValue": 120,
+        "tenureUnit": "months"
+      },
+      "expectedMonthlyEmi": 10000,
+      "expectedTotalInterest": 0,
+      "tolerance": 0
+    },
+    {
+      "name": "Case 3: 100,000 at 12% for 1 month",
+      "input": {
+        "loanAmount": 100000,
+        "annualRatePercent": 12,
+        "tenureValue": 1,
+        "tenureUnit": "months"
+      },
+      "expectedMonthlyEmi": 101000,
+      "expectedTotalInterest": 1000,
+      "tolerance": 0
+    }
+  ],
+  "compoundGoldenCases": [
+    {
+      "name": "Case 1: 100,000 at 10% annual for 2 years",
+      "input": {
+        "initialInvestment": 100000,
+        "annualRatePercent": 10,
+        "durationYears": 2,
+        "compoundingFrequency": "annual"
+      },
+      "expectedFinalValue": 121000,
+      "tolerance": 0.01
+    },
+    {
+      "name": "Case 2: 100,000 at 12% monthly for 1 year",
+      "input": {
+        "initialInvestment": 100000,
+        "annualRatePercent": 12,
+        "durationYears": 1,
+        "compoundingFrequency": "monthly"
+      },
+      "expectedFinalValue": 112682.5,
+      "tolerance": 0.05
+    },
+    {
+      "name": "Case 3: 100,000 + 5,000/mo at 0% for 1 year",
+      "input": {
+        "initialInvestment": 100000,
+        "annualRatePercent": 0,
+        "durationYears": 1,
+        "compoundingFrequency": "monthly",
+        "contributionAmount": 5000,
+        "contributionFrequency": "monthly"
+      },
+      "expectedFinalValue": 160000,
+      "tolerance": 0
+    },
+    {
+      "name": "Case 4: 100,000 at -10% annual for 2 years",
+      "input": {
+        "initialInvestment": 100000,
+        "annualRatePercent": -10,
+        "durationYears": 2,
+        "compoundingFrequency": "annual"
+      },
+      "expectedFinalValue": 81000,
+      "tolerance": 0.01
+    }
+  ]
+}

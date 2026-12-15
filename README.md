@@ -1,6 +1,6 @@
-# nowCalculate
+# 500tools (500tools.online)
 
-Privacy-first, static-first global calculator platform built with Next.js App Router, TypeScript, Tailwind CSS, and Lucide React.
+Privacy-first, static-first global online tools, calculators, and unit converters platform built with Next.js App Router, TypeScript, Tailwind CSS, and Lucide React.
 
 ## Scripts
 
