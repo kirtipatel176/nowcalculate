@@ -100,7 +100,7 @@ for (const asset of REQUIRED_ASSETS) {
 const robotsPath = path.join(OUT_DIR, "robots.txt");
 if (fs.existsSync(robotsPath)) {
   const robotsTxt = fs.readFileSync(robotsPath, "utf8");
-  if (!robotsTxt.includes("Allow: /")) {
+  if (!/^User-Agent:\s*\*\s*$/im.test(robotsTxt) || !/^Allow:\s*\/\s*$/im.test(robotsTxt)) {
     errors.push("robots.txt does not contain 'Allow: /'");
   }
   if (/^Disallow:\s*\/\s*$/m.test(robotsTxt)) {
@@ -135,8 +135,22 @@ if (fs.existsSync(manifestPath)) {
 // 4. Sitemap check
 const sitemapPath = path.join(OUT_DIR, "sitemap.xml");
 const sitemapUrls = new Set();
+const updated = new Map();
+const inventory = [];
+const directoryLinks = new Set();
 if (fs.existsSync(sitemapPath)) {
   const xml = fs.readFileSync(sitemapPath, "utf8");
+  for (const [, entry] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const url = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    const date = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    if (date) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
+          new Date(date).toISOString().slice(0, 10) !== date) {
+        errors.push(`Invalid sitemap date for ${url}: ${date}`);
+      }
+      updated.set(url, date);
+    }
+  }
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
   if (locs.length === 0) {
     errors.push("sitemap.xml contains 0 URLs");
@@ -181,12 +195,14 @@ for (const file of htmlFiles) {
   const canonical = canonicalMatch ? canonicalMatch[1] : "";
   const h1Matches = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
 
+  const googlebot = getMetaContent(html, "name", "googlebot") ?? "";
+  const keywords = getMetaContent(html, "name", "keywords") ?? "";
   const isExpectedNoindex = NOINDEX_ROUTES.has(route);
   const hasNoindex = /noindex/i.test(robots);
 
   if (isExpectedNoindex) {
     noindexCount++;
-    if (!hasNoindex) {
+    if (!hasNoindex || !/noindex/i.test(googlebot)) {
       errors.push(`Utility/dev route ${route} is missing noindex directive`);
     }
     if (sitemapUrls.has(`${EXPECTED_ORIGIN}${route}`)) {
@@ -196,6 +212,19 @@ for (const file of htmlFiles) {
   }
 
   indexableCount++;
+  if (!keywords.trim()) errors.push(`Missing page keywords on ${route}`);
+  for (const directive of [robots, googlebot]) {
+    const tokens = directive.toLowerCase().split(/,\s*/);
+    if (!tokens.includes("index") || !tokens.includes("follow") || tokens.includes("noindex") || tokens.includes("nofollow")) {
+      errors.push(`Unexpected crawler directives on ${route}: ${directive}`);
+    }
+  }
+  if (route === "/sitemap/") {
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+    for (const [, href] of main.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) {
+      directoryLinks.add(new URL(href, EXPECTED_ORIGIN).href);
+    }
+  }
   if (hasNoindex) {
     errors.push(`Indexable page ${route} has accidental noindex directive: "${robots}"`);
   }
@@ -257,6 +286,20 @@ for (const file of htmlFiles) {
     warnings.push(`twitter:card is "${twitterCard ?? "missing"}" on ${route}`);
   }
 
+  if (ogTitle !== title || ogDesc !== description ||
+      getMetaContent(html, "name", "twitter:title") !== title ||
+      getMetaContent(html, "name", "twitter:description") !== description ||
+      getMetaContent(html, "name", "twitter:image") !== ogImage) {
+    errors.push(`Social metadata differs from page metadata on ${route}`);
+  }
+  const heading = decodeEntities((h1Matches[0]?.[1] ?? "").replace(/<[^>]+>/g, ""));
+  const primary = keywords.split(",")[0].trim().toLowerCase();
+  if (![title, heading, description].some((field) => field.toLowerCase().includes(primary))) {
+    warnings.push(`Review primary keyword relevance on ${route}: ${primary}`);
+  }
+  inventory.push([canonical, title, heading, description, keywords, robots, googlebot,
+    updated.get(canonical) ?? "", ogImage, twitterCard]);
+
   // JSON-LD validation
   const ldBlocks = [
     ...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi),
@@ -295,12 +338,17 @@ for (const file of htmlFiles) {
 
 // 6. Check if sitemap contains any URLs not backed by HTML files
 for (const url of sitemapUrls) {
+  if (!directoryLinks.has(url)) errors.push(`Missing HTML sitemap link: ${url}`);
   const relPath = url.slice(EXPECTED_ORIGIN.length);
   if (!resolveOutRoute(relPath)) {
     errors.push(`Sitemap URL does not resolve to a built HTML file: ${url}`);
   }
 }
 
+if (indexableCount !== sitemapUrls.size) errors.push("Indexable page and sitemap counts differ");
+for (const route of NOINDEX_ROUTES) {
+  if (directoryLinks.has(EXPECTED_ORIGIN + route)) errors.push(`Utility route linked in sitemap: ${route}`);
+}
 console.log(`Indexable pages audited : ${indexableCount}`);
 console.log(`Noindex routes verified : ${noindexCount}`);
 console.log(`Sitemap URLs            : ${sitemapUrls.size}`);
@@ -323,6 +371,18 @@ if (errors.length > 0) {
     console.log(`  [FAIL] ${e}`);
   }
   process.exit(1);
+}
+
+if (process.argv.includes("--csv")) {
+  const columns = ["Canonical URL", "Title", "H1", "Meta description", "Keywords", "Robots", "Googlebot", "Sitemap lastmod", "Social image", "Twitter card"];
+  const escape = (value) => {
+    const safe = /^[=+@-]/.test(value) ? "'" + value : value;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  };
+  const rows = [columns, ...inventory].map((row) => row.map(escape).join(","));
+  fs.mkdirSync("build", { recursive: true });
+  fs.writeFileSync("build/seo-inventory.csv", "\uFEFF" + rows.join("\r\n") + "\r\n");
+  console.log("Saved build/seo-inventory.csv");
 }
 
 console.log("PASS: All production SEO checks succeeded.");

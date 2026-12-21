@@ -325,8 +325,14 @@ export function calculateSemesterCgpa(
   let totalCredits = new Decimal(0);
   let totalPoints = new Decimal(0);
 
-  if (options?.previousCredits && options.previousCredits > 0) {
-    const prevG = options.previousCgpa ?? 0;
+  if (options?.previousCredits !== undefined || options?.previousCgpa !== undefined) {
+    const prevG = options.previousCgpa;
+    if (prevG === undefined || options.previousCredits === undefined) {
+      return { ok: false, error: "Enter both prior CGPA and prior credits, or leave both empty." };
+    }
+    if (!Number.isFinite(options.previousCredits) || options.previousCredits <= 0) {
+      return { ok: false, error: "Prior credits must be greater than zero." };
+    }
     if (!Number.isFinite(prevG) || prevG < 0 || prevG > scaleMax) {
       return { ok: false, error: `Previous CGPA must be between 0 and ${scaleMax}.` };
     }
@@ -357,5 +363,21 @@ export function calculateSemesterCgpa(
       totalQualityPoints: totalPoints.toDecimalPlaces(2, Decimal.ROUND_HALF_UP).toNumber(),
       semesterCount: semesters.length,
     },
+  };
+}
+
+export type CgpaScheme = "vtu" | "anna";
+
+export function convertCgpaToPercentage(cgpa: number, scheme: CgpaScheme): CalcOutcome<number> {
+  if (!Number.isFinite(cgpa) || cgpa < 0 || cgpa > 10) {
+    return { ok: false, error: "Enter a CGPA between 0 and 10." };
+  }
+  if (scheme === "vtu" && cgpa < 0.75) {
+    return { ok: false, error: "This CGPA falls below the range of the VTU formula." };
+  }
+  const offset = scheme === "vtu" ? 0.75 : 0;
+  return {
+    ok: true,
+    data: new Decimal(cgpa).minus(offset).times(10).toDecimalPlaces(2).toNumber(),
   };
 }

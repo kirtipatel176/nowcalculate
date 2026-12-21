@@ -34,3 +34,11 @@
 
 - Advertising is inactive until approved and explicitly configured.
 - Leave `public/ads.txt` unpublished until a real authorized publisher record is supplied. Never publish placeholder publisher IDs.
+
+## 6. Sitemap and metadata checks
+
+- Run `pnpm build`, then `pnpm seo:audit --csv` to check the production export and create `build/seo-inventory.csv` outside the deployed directory. Each row lists one canonical URL with its title, heading, description, keywords, crawler directives, known modification date and social preview settings.
+- Keep titles and descriptions in page metadata. The HTML directory at `/sitemap/` links to the public pages and the machine-readable `/sitemap.xml`. Keep the XML file limited to canonical page URLs and supported sitemap fields.
+- Update known significant content dates in the tool registry or `PAGE_UPDATES` in `src/app/sitemap.ts`. Leave unknown dates blank. Never use the build time as a substitute.
+- Use a clear primary phrase in the title, heading or description. The keywords field is for editorial reference. [Google ignores the keywords tag](https://developers.google.com/search/docs/crawling-indexing/special-tags) and [ignores priority and change frequency in sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+- Production robots.txt allows crawling so search engines can read page-level noindex directives. Preview builds disable crawling and emit an empty sitemap. Recheck the served robots.txt and sitemap after deployment because CDN settings may change crawler rules.

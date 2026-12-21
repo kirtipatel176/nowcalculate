@@ -14,9 +14,15 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildOrganizationJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "500tools – Free Online Calculators, Converters & Tools",
+  title: "Free Online Calculators & Unit Converters – 500tools",
   description:
-    "Explore free online calculators, unit converters and everyday tools for finance, math, health, education and more. Fast and easy to use on any device.",
+    "Use free calculators and unit converters for money, maths, health and study. Calculations run in your browser with no sign-up.",
+  keywords: [
+    "online calculators",
+    "unit converters",
+    "financial calculators",
+    "student calculators",
+  ],
   path: "/",
 });
 

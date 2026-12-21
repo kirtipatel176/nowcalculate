@@ -70,6 +70,10 @@ export async function generateMetadata({
   return buildPageMetadata({
     title: category.seoTitle ?? `${category.name} Calculators`,
     description: buildCategoryMetaDescription(category, tools),
+    keywords: [
+      category.seoTitle?.split(" – ")[0] ?? category.name,
+      ...tools.map((tool) => tool.name),
+    ],
     path: `/calculators/${category.slug}`,
   });
 }
@@ -136,7 +140,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               <ToolIcon icon={category.icon} color={category.iconColor} size="feature" />
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="calc-page-title">{category.name} Calculators</h1>
+                  <h1 className="calc-page-title">
+                    {category.slug === "basic-calculator"
+                      ? "Basic Arithmetic Calculators"
+                      : `${category.name} Calculators`}
+                  </h1>
                   <span className="rounded-[6px] border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-0.5 text-[12px] font-medium text-[var(--color-text-secondary)] tabular-nums">
                     {tools.length} {tools.length === 1 ? "tool" : "tools"}
                   </span>

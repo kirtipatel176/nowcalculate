@@ -819,7 +819,7 @@ const CALCULATOR_ONLY_EDUCATION: Record<string, CalculatorEducationalContent> = 
       "Determine your exact chronological age in completed years, months, and remaining days, along with total days lived and days until your next birthday.",
     howToUse: [
       "Pick or enter your Date of Birth using the first date selector.",
-      "Choose the reference date in Age at Date (defaults to the current reference date).",
+      "Age on date defaults to today on your device. Choose a different date to check a past or future age.",
       "Inspect exact years-months-days age, total days lived, and next birthday countdown.",
     ],
     formula: {

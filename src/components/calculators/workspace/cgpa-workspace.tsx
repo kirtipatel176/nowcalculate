@@ -2,10 +2,17 @@
 
 import { useState } from "react";
 import { GraduationCap, Plus, Trash2 } from "lucide-react";
-import { calculateSemesterCgpa } from "@/calculators/education/gpa";
+import {
+  calculateSemesterCgpa,
+  convertCgpaToPercentage,
+  type CgpaScheme,
+} from "@/calculators/education/gpa";
 import { CalculatorResult } from "@/components/calculators/calculator-result";
 import { CalculatorWorkspace } from "@/components/calculators/calculator-workspace";
-import { CalculatorToolbar } from "@/components/calculators/compact/calculator-toolbar";
+import {
+  CalculatorToolbar,
+  CalculatorModeSelector,
+} from "@/components/calculators/compact/calculator-toolbar";
 import { MobileLiveSummary } from "@/components/calculators/compact/mobile-live-summary";
 import { WorkspaceHeader } from "@/components/calculators/compact/workspace-header";
 import { ErrorMessage } from "@/components/shared/error-message";
@@ -13,6 +20,9 @@ import { NumericInput } from "@/components/shared/numeric-input";
 import { UnitSelect } from "@/components/shared/unit-select";
 
 export function CgpaWorkspace({ criticalNotice }: { criticalNotice?: string }) {
+  const [mode, setMode] = useState<"semesters" | "percentage">("semesters");
+  const [scheme, setScheme] = useState<CgpaScheme | "">("");
+  const [cgpa, setCgpa] = useState("");
   const [scaleMaxStr, setScaleMaxStr] = useState("10.0");
   const [prevCgpaStr, setPrevCgpaStr] = useState("");
   const [prevCreditsStr, setPrevCreditsStr] = useState("");
@@ -26,7 +36,7 @@ export function CgpaWorkspace({ criticalNotice }: { criticalNotice?: string }) {
   const outcome = calculateSemesterCgpa(
     semesters.map((s) => ({
       name: s.name,
-      sgpa: Number(s.sgpa),
+      sgpa: s.sgpa.trim() ? Number(s.sgpa) : NaN,
       credits: Number(s.credits),
     })),
     {
@@ -38,11 +48,86 @@ export function CgpaWorkspace({ criticalNotice }: { criticalNotice?: string }) {
 
   const data = outcome.ok ? outcome.data : null;
 
+  const modeSelector = (
+    <CalculatorModeSelector
+      label="CGPA calculation"
+      value={mode}
+      onChange={setMode}
+      options={[
+        { value: "semesters", label: "Semester grades" },
+        { value: "percentage", label: "CGPA to percentage" },
+      ]}
+    />
+  );
+
+  if (mode === "percentage") {
+    const result =
+      scheme && cgpa.trim()
+        ? convertCgpaToPercentage(/^\d*\.?\d+$/.test(cgpa.trim()) ? Number(cgpa) : NaN, scheme)
+        : null;
+    return (
+      <CalculatorWorkspace
+        toolbar={modeSelector}
+        inputs={
+          <>
+            <UnitSelect
+              id="cgpa-scheme"
+              label="University scheme"
+              value={scheme}
+              onChange={(e) => setScheme(e.target.value as CgpaScheme | "")}
+              options={[
+                { value: "", label: "Select your scheme" },
+                { value: "vtu", label: "VTU (2015, 2017, 2018)" },
+                { value: "anna", label: "Anna University" },
+              ]}
+              hint={
+                scheme === "anna"
+                  ? "University Departments only, UG and PG regulations R-2015, R-2018 and R-2019."
+                  : "Check the scheme on your transcript before converting."
+              }
+            />
+            <NumericInput
+              id="cgpa-convert"
+              label="CGPA out of 10"
+              placeholder="e.g. 8.4"
+              value={cgpa}
+              onChange={(e) => setCgpa(e.target.value)}
+              error={result && !result.ok ? result.error : undefined}
+            />
+            {data && scaleMax === 10 ? (
+              <button
+                type="button"
+                className="min-h-[44px] text-[14px] font-medium text-[var(--color-primary)] hover:underline"
+                onClick={() => setCgpa(data.cgpa.toFixed(2))}
+              >
+                Use semester result ({data.cgpa.toFixed(2)})
+              </button>
+            ) : null}
+          </>
+        }
+        results={
+          <CalculatorResult
+            primaryLabel="Equivalent percentage"
+            primaryValue={result?.ok ? `${result.data.toFixed(2)}%` : "—"}
+            primarySubtext={
+              scheme === "vtu"
+                ? "VTU (CGPA − 0.75) × 10"
+                : scheme === "anna"
+                  ? "Anna University CGPA × 10"
+                  : "Select a scheme and enter your CGPA."
+            }
+          />
+        }
+      />
+    );
+  }
+
   return (
     <CalculatorWorkspace
       toolbar={
         <CalculatorToolbar
-          left={
+          left={modeSelector}
+          right={
             <UnitSelect
               id="cgpa-scale"
               label="University grade scale"
@@ -77,8 +162,11 @@ export function CgpaWorkspace({ criticalNotice }: { criticalNotice?: string }) {
 
           <div className="space-y-2">
             {semesters.map((sem, idx) => (
-              <div key={sem.id} className="grid grid-cols-[1fr_95px_95px_44px] items-end gap-2">
-                <div className="space-y-1">
+              <div
+                key={sem.id}
+                className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_44px] items-end gap-2 sm:grid-cols-[minmax(0,1fr)_95px_95px_44px]"
+              >
+                <div className="col-span-3 space-y-1 sm:col-span-1">
                   <label
                     htmlFor={`cgpa-name-${sem.id}`}
                     className="text-[12px] font-medium text-[var(--color-text-secondary)]"

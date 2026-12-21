@@ -28,6 +28,8 @@ export const POPULAR_SEARCH_TARGETS: readonly PopularSearchTarget[] = [
   { id: "percentage-calculator", label: "Percentage", query: "Percentage" },
   { id: "bmi-calculator", label: "BMI", query: "BMI" },
   { id: "emi-calculator", label: "EMI", query: "EMI" },
+  { id: "attendance-calculator", label: "Attendance", query: "Attendance" },
+  { id: "cgpa-calculator", label: "CGPA", query: "CGPA" },
   { id: "scientific-calculator", label: "Scientific", query: "Scientific" },
 ] as const;
 

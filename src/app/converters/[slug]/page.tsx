@@ -5,7 +5,7 @@ import { UnitConverterWidget } from "@/components/calculators/unit-converter-wid
 import { JsonLd } from "@/components/seo/json-ld";
 import { getCalculatorEducation } from "@/data/calculator-education";
 import { CALCULATORS } from "@/data/calculators";
-import { CONVERTER_PAIRS, getConverterBySlug } from "@/data/conversions";
+import { getConverterBySlug } from "@/data/conversions";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildBreadcrumbJsonLd,
@@ -17,7 +17,9 @@ import { getPublishedCalculators } from "@/lib/validation/registry";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return CONVERTER_PAIRS.map((pair) => ({ slug: pair.slug }));
+  return getPublishedCalculators(CALCULATORS)
+    .filter((item) => item.category === "unit-conversion" && getConverterBySlug(item.slug))
+    .map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -36,11 +38,13 @@ export async function generateMetadata({
     });
   }
   const converterRecord = getPublishedCalculators(CALCULATORS).find(
-    (item) => item.slug === pair.slug
+    (item) => item.category === "unit-conversion" && item.slug === pair.slug
   );
+  if (!converterRecord) notFound();
   return buildPageMetadata({
-    title: converterRecord?.seoTitle ?? `${pair.title} Converter`,
-    description: converterRecord?.seoDescription ?? pair.shortDescription,
+    title: converterRecord.seoTitle,
+    keywords: [converterRecord.primaryKeyword ?? converterRecord.name, ...converterRecord.keywords],
+    description: converterRecord.seoDescription,
     path: `/converters/${pair.slug}`,
   });
 }
@@ -57,14 +61,17 @@ export default async function ConverterDetailPage({
   }
 
   const published = getPublishedCalculators(CALCULATORS);
-  const converterRecord = published.find((item) => item.slug === pair.slug);
+  const converterRecord = published.find(
+    (item) => item.category === "unit-conversion" && item.slug === pair.slug
+  );
+  if (!converterRecord) notFound();
   const related = published
     .filter((item) => item.category === "unit-conversion" && item.slug !== pair.slug)
     .slice(0, 4);
   const education = getCalculatorEducation(pair.slug);
   const path = `/converters/${pair.slug}`;
-  const seoTitle = converterRecord?.seoTitle ?? `${pair.title} Converter`;
-  const seoDescription = converterRecord?.seoDescription ?? pair.shortDescription;
+  const seoTitle = converterRecord.seoTitle;
+  const seoDescription = converterRecord.seoDescription;
 
   return (
     <>
@@ -73,7 +80,7 @@ export default async function ConverterDetailPage({
           name: seoTitle,
           description: seoDescription,
           path,
-          dateModified: converterRecord?.lastReviewedAt,
+          dateModified: converterRecord.lastReviewedAt,
         })}
       />
       <JsonLd
@@ -99,7 +106,7 @@ export default async function ConverterDetailPage({
         iconColor={pair.iconColor}
         categoryName="Converters"
         categoryHref="/converters"
-        lastReviewedAt={converterRecord?.lastReviewedAt}
+        lastReviewedAt={converterRecord.lastReviewedAt}
         education={education}
         relatedCalculators={related}
         workspace={<UnitConverterWidget pair={pair} criticalNotice={education?.criticalNotice} />}

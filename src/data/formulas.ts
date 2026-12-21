@@ -22,7 +22,7 @@ export const FORMULA_GUIDES: readonly FormulaGuideDefinition[] = [
     id: "emi-formula",
     slug: "emi-formula",
     title: "EMI Formula",
-    shortDescription: "Standard reducing-balance formula for monthly loan installments.",
+    shortDescription: "Calculate monthly loan payments from the principal, interest rate and term using the reducing-balance EMI formula.",
     expression: "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1)",
     variables: [
       { symbol: "P", meaning: "Principal loan amount." },
@@ -42,7 +42,7 @@ export const FORMULA_GUIDES: readonly FormulaGuideDefinition[] = [
     id: "compound-interest-formula",
     slug: "compound-interest-formula",
     title: "Compound Interest Formula",
-    shortDescription: "Project exponential growth across discrete compounding intervals.",
+    shortDescription: "See how the interest rate, time and compounding frequency affect the future value of a deposit.",
     expression: "A = P × (1 + r ÷ n)^(n × t)",
     variables: [
       { symbol: "A", meaning: "Final future value including principal and interest." },
@@ -63,7 +63,7 @@ export const FORMULA_GUIDES: readonly FormulaGuideDefinition[] = [
     id: "bmi-formula",
     slug: "bmi-formula",
     title: "BMI Formula",
-    shortDescription: "Quetelet Body Mass Index equation for metric and imperial units.",
+    shortDescription: "Learn how to calculate adult body mass index from height and weight, with a worked example in kilograms and metres.",
     expression: "BMI = weight (kg) ÷ height (m)²",
     variables: [
       { symbol: "weight", meaning: "Body mass in kilograms (or lbs × 703 ÷ inches²)." },
@@ -81,7 +81,7 @@ export const FORMULA_GUIDES: readonly FormulaGuideDefinition[] = [
     id: "simple-interest-formula",
     slug: "simple-interest-formula",
     title: "Simple Interest Formula",
-    shortDescription: "Linear interest calculation on an original principal balance.",
+    shortDescription: "Calculate simple interest from the original principal, annual rate and time, with a three-year example.",
     expression: "I = P × r × t",
     variables: [
       { symbol: "I", meaning: "Total simple interest accrued." },
@@ -93,7 +93,7 @@ export const FORMULA_GUIDES: readonly FormulaGuideDefinition[] = [
     assumptions: "Interest does not compound on prior interest.",
     icon: "wallet",
     iconColor: "#2563EB",
-    relatedCalculatorId: "loan-calculator",
+    relatedCalculatorId: "simple-interest-calculator",
     status: "published",
   },
   {
@@ -113,7 +113,7 @@ export const FORMULA_GUIDES: readonly FormulaGuideDefinition[] = [
       "Represents average scalar speed over the measured interval with consistent units.",
     icon: "arrow-left-right",
     iconColor: "#0E7490",
-    relatedCalculatorId: "km-to-miles",
+    relatedCalculatorId: "pace-calculator",
     status: "published",
   },
 ] as const;

@@ -38,9 +38,7 @@ describe("Homepage Hero & Search Integration", () => {
       screen.getByRole("heading", { level: 1, name: "Free Online Tools and Calculators" })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "Free calculators, unit converters and everyday tools for math, finance and health."
-      )
+      screen.getByText("Free calculators and unit converters for money, maths, health and study.")
     ).toBeInTheDocument();
     expect(
       screen.getByPlaceholderText("Search calculators, converters and tools...")
@@ -54,6 +52,7 @@ describe("Homepage Hero & Search Integration", () => {
 
     const popularNav = screen.getByRole("navigation", { name: "Popular searches" });
     expect(popularNav).toBeInTheDocument();
+    expect(screen.getByText(`${PUBLISHED_TEST_CALCULATORS.length} free`)).toBeVisible();
     expect(screen.getByRole("link", { name: "Percentage" })).toHaveAttribute(
       "href",
       "/calculators/mathematics/percentage-calculator"

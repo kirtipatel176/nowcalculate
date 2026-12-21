@@ -9,7 +9,7 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     slug: "basic-calculator",
     name: "Basic Calculator",
     shortDescription: "Everyday arithmetic, percentages, and quick daily math.",
-    seoTitle: "Basic Calculator – Everyday Arithmetic & Percentages",
+    seoTitle: "Basic Arithmetic Calculators – Everyday Maths",
     icon: "calculator",
     iconColor: "#DC2626",
     routePrefix: "/calculators",

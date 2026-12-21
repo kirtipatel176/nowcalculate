@@ -18,9 +18,9 @@ export function AttendanceWorkspace({ criticalNotice }: { criticalNotice?: strin
   const [requiredStr, setRequiredStr] = useState("75");
 
   const result = calculateAttendance({
-    totalClasses: Number(totalStr) || 0,
-    classesAttended: Number(attendedStr) || 0,
-    requiredPercent: Number(requiredStr) || 0,
+    totalClasses: totalStr.trim() ? Number(totalStr) : NaN,
+    classesAttended: attendedStr.trim() ? Number(attendedStr) : NaN,
+    requiredPercent: requiredStr.trim() ? Number(requiredStr) : NaN,
   });
 
   function handleReset() {
@@ -45,7 +45,7 @@ export function AttendanceWorkspace({ criticalNotice }: { criticalNotice?: strin
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 text-[13px] font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-page-bg)]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 text-[13px] font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-page-bg)]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset
@@ -74,12 +74,14 @@ export function AttendanceWorkspace({ criticalNotice }: { criticalNotice?: strin
             <NumericInput
               id="att-total"
               label="Total classes held"
+              allowDecimal={false}
               value={totalStr}
               onChange={(e) => setTotalStr(e.target.value)}
             />
             <NumericInput
               id="att-attended"
               label="Classes attended"
+              allowDecimal={false}
               value={attendedStr}
               onChange={(e) => setAttendedStr(e.target.value)}
             />
@@ -96,7 +98,7 @@ export function AttendanceWorkspace({ criticalNotice }: { criticalNotice?: strin
             <div className="rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] p-3">
               <div className="mb-1.5 flex items-center justify-between text-[13px]">
                 <span className="font-medium text-[var(--color-heading)]">
-                  Progress toward {formatNumber(clampedTarget, 0)}% target
+                  Progress toward {formatNumber(clampedTarget, 2)}% target
                 </span>
                 <span className="font-semibold tabular-nums text-[var(--color-heading)]">
                   {formatNumber(clampedCurrent, 1)}%

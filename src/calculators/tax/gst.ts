@@ -22,7 +22,7 @@ export interface GstOutput {
 
 export function calculateGst(input: GstInput): CalcOutcome<GstOutput> {
   if (!Number.isFinite(input.amount) || input.amount < 0) {
-    return { ok: false, error: "Amount cannot be negative." };
+    return { ok: false, error: "Enter an amount of zero or more." };
   }
   if (!Number.isFinite(input.ratePercent) || input.ratePercent < 0 || input.ratePercent > 100) {
     return { ok: false, error: "GST rate must be between 0% and 100%." };

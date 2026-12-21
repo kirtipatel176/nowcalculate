@@ -5,6 +5,7 @@ export interface BuildMetadataOptions {
   title: string;
   description: string;
   path?: string;
+  keywords?: readonly string[];
   noIndex?: boolean;
   openGraphType?: "website" | "article";
 }
@@ -23,14 +24,23 @@ export function buildPageMetadata({
   title,
   description,
   path = "/",
+  keywords,
   noIndex = false,
   openGraphType = "website",
 }: BuildMetadataOptions): Metadata {
   const canonical = buildCanonicalUrl(path);
   const shouldIndex = SITE_CONFIG.isProductionUrlConfigured && !noIndex;
 
+  const phrases = keywords ?? [title.split(/ [|–—] /)[0]];
+  const unique = new Map<string, string>();
+  for (const phrase of phrases) {
+    const text = phrase.trim();
+    if (text && !unique.has(text.toLowerCase())) unique.set(text.toLowerCase(), text);
+  }
+
   return {
     title,
+    keywords: shouldIndex ? [...unique.values()].slice(0, 4) : null,
     description,
     metadataBase: new URL(SITE_CONFIG.baseUrl),
     alternates: {
@@ -42,6 +52,7 @@ export function buildPageMetadata({
       googleBot: {
         index: shouldIndex,
         follow: shouldIndex,
+        ...(shouldIndex ? { "max-image-preview": "large" as const } : {}),
       },
     },
     openGraph: {

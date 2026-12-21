@@ -9,12 +9,14 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   getCalculatorHref,
   getCategoryHref,
+  getCategoryCalculatorCounts,
   getPublishedCalculators,
   getPublishedCategories,
 } from "@/lib/validation/registry";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Sitemap | Browse All 500tools Tools",
+  title: "500tools Sitemap – All Calculators, Converters & Guides",
+  keywords: ["500tools sitemap", "calculator directory", "unit converters", "formula guides"],
   description:
     "Browse all published calculators, unit converters, categories, formula guides, and informational pages on 500tools.",
   path: "/sitemap",
@@ -22,7 +24,10 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function HtmlSitemapPage() {
   const publishedCalculators = getPublishedCalculators(CALCULATORS);
-  const publishedCategories = getPublishedCategories(CATEGORIES);
+  const counts = getCategoryCalculatorCounts(publishedCalculators);
+  const publishedCategories = getPublishedCategories(CATEGORIES).filter(
+    (category) => (counts[category.slug] ?? 0) > 0
+  );
   const publishedFormulas = getPublishedFormulas();
 
   const standardCalculators = publishedCalculators.filter((c) => c.category !== "unit-conversion");
@@ -35,7 +40,7 @@ export default function HtmlSitemapPage() {
       description={`Browse all ${publishedCalculators.length} published calculators and unit converters, ${publishedCategories.length} categories, and ${publishedFormulas.length} formula guides.`}
       icon="Network"
       iconColor="#475569"
-      lastUpdated="2026-12-15"
+      lastUpdated="2026-12-21"
       toc={[
         { id: "main-pages", label: "Main pages" },
         { id: "categories", label: "Calculator categories" },
@@ -47,6 +52,12 @@ export default function HtmlSitemapPage() {
       relatedIds={["about", "faq", "request-calculator", "contact"]}
     >
       <PolicySection id="main-pages" title="Main pages">
+        <a
+          href="/sitemap.xml"
+          className="inline-flex min-h-[44px] items-center text-[var(--color-primary)] hover:underline"
+        >
+          View XML sitemap
+        </a>
         <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
           {[
             { label: "Home", href: "/" },
@@ -57,7 +68,10 @@ export default function HtmlSitemapPage() {
             { label: "Formulas", href: "/formulas" },
           ].map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className="text-[var(--color-primary)] hover:underline">
+              <Link
+                href={item.href}
+                className="inline-flex min-h-[44px] items-center text-[var(--color-primary)] hover:underline"
+              >
                 {item.label}
               </Link>
             </li>
@@ -65,31 +79,43 @@ export default function HtmlSitemapPage() {
         </ul>
       </PolicySection>
 
-      <PolicySection id="categories" title={`Calculator categories (${publishedCategories.length})`}>
+      <PolicySection
+        id="categories"
+        title={`Calculator categories (${publishedCategories.length})`}
+      >
         <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 md:grid-cols-3">
           {publishedCategories.map((cat) => (
             <li key={cat.slug}>
               <Link
                 href={getCategoryHref(cat)}
-                className="text-[var(--color-primary)] hover:underline"
+                className="inline-flex min-h-[44px] items-center text-[var(--color-primary)] hover:underline"
               >
                 {cat.name}
               </Link>
+              <p className="mb-3 text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+                {cat.shortDescription}
+              </p>
             </li>
           ))}
         </ul>
       </PolicySection>
 
-      <PolicySection id="calculators" title={`Published calculators (${standardCalculators.length})`}>
+      <PolicySection
+        id="calculators"
+        title={`Published calculators (${standardCalculators.length})`}
+      >
         <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
           {standardCalculators.map((calc) => (
             <li key={calc.id}>
               <Link
                 href={getCalculatorHref(calc)}
-                className="text-[var(--color-primary)] hover:underline"
+                className="inline-flex min-h-[44px] items-center text-[var(--color-primary)] hover:underline"
               >
                 {calc.name}
               </Link>
+              <p className="mb-3 text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+                {calc.seoDescription}
+              </p>
             </li>
           ))}
         </ul>
@@ -101,10 +127,13 @@ export default function HtmlSitemapPage() {
             <li key={conv.id}>
               <Link
                 href={getCalculatorHref(conv)}
-                className="text-[var(--color-primary)] hover:underline"
+                className="inline-flex min-h-[44px] items-center text-[var(--color-primary)] hover:underline"
               >
                 {conv.name}
               </Link>
+              <p className="mb-3 text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+                {conv.seoDescription}
+              </p>
             </li>
           ))}
         </ul>
@@ -116,10 +145,13 @@ export default function HtmlSitemapPage() {
             <li key={formula.slug}>
               <Link
                 href={`/formulas/${formula.slug}`}
-                className="text-[var(--color-primary)] hover:underline"
+                className="inline-flex min-h-[44px] items-center text-[var(--color-primary)] hover:underline"
               >
                 {formula.title}
               </Link>
+              <p className="mb-3 text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+                {formula.shortDescription}
+              </p>
             </li>
           ))}
         </ul>
@@ -129,9 +161,15 @@ export default function HtmlSitemapPage() {
         <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
           {LEGAL_NAVIGATION_ITEMS.map((item) => (
             <li key={item.id}>
-              <Link href={item.href} className="text-[var(--color-primary)] hover:underline">
+              <Link
+                href={item.href}
+                className="inline-flex min-h-[44px] items-center text-[var(--color-primary)] hover:underline"
+              >
                 {item.title}
               </Link>
+              <p className="mb-3 text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+                {item.description}
+              </p>
             </li>
           ))}
         </ul>

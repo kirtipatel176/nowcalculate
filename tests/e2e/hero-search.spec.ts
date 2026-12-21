@@ -12,10 +12,15 @@ test.describe("Phase 03 Homepage Hero & Universal Search", () => {
     const h1 = page.getByRole("heading", { level: 1, name: "Free Online Tools and Calculators" });
     await expect(h1).toBeVisible();
     await expect(
-      page.getByText(
-        "Free calculators, unit converters and everyday tools for math, finance and health."
-      )
+      page.getByText(/54 free calculators and unit converters for money, maths, health and study/)
     ).toBeVisible();
+    const popular = page.getByRole("navigation", { name: "Popular searches" });
+    for (const name of ["Attendance", "CGPA"]) {
+      await expect(popular.getByRole("link", { name })).toHaveAttribute(
+        "href",
+        `/calculators/education/${name.toLowerCase()}-calculator/`
+      );
+    }
 
     const searchInput = page.getByRole("combobox", { name: "Search for a calculator" });
     await expect(searchInput).toBeVisible();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Cake } from "lucide-react";
 import { CalculatorResult } from "@/components/calculators/calculator-result";
 import { CalculatorWorkspace } from "@/components/calculators/calculator-workspace";
@@ -22,10 +22,17 @@ function getLocalTodayIso(): string {
   return `${y}-${m}-${d}`;
 }
 
+// The static export cannot know the visitor's local calendar date.
+const subscribeToFocus = (refresh: () => void) => {
+  window.addEventListener("focus", refresh);
+  return () => window.removeEventListener("focus", refresh);
+};
+
 export function AgeWorkspace({ criticalNotice }: { criticalNotice?: string }) {
-  const [defaultToday] = useState(() => getLocalTodayIso());
-  const [birthDate, setBirthDate] = useState("2000-01-01");
-  const [targetDate, setTargetDate] = useState("2025-01-01");
+  const today = useSyncExternalStore(subscribeToFocus, getLocalTodayIso, () => "");
+  const [birthDate, setBirthDate] = useState("");
+  const [customDate, setTargetDate] = useState<string | null>(null);
+  const targetDate = customDate ?? today;
   const [feb29Convention, setFeb29Convention] = useState<Feb29Convention>("feb-28");
 
   const birthValid = parseStrictDateParts(birthDate);
@@ -102,7 +109,7 @@ export function AgeWorkspace({ criticalNotice }: { criticalNotice?: string }) {
               type="date"
               value={birthDate}
               onChange={(e) => setBirthDate(e.target.value)}
-              className="min-h-[44px] w-full rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-[16px] text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none md:min-h-[40px]"
+              className="min-h-[44px] w-full rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-[16px] text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none"
             />
           </div>
 
@@ -116,8 +123,8 @@ export function AgeWorkspace({ criticalNotice }: { criticalNotice?: string }) {
               </label>
               <button
                 type="button"
-                onClick={() => setTargetDate(defaultToday)}
-                className="text-[12px] font-medium text-[var(--color-primary)] hover:underline"
+                onClick={() => setTargetDate(null)}
+                className="min-h-[44px] text-[12px] font-medium text-[var(--color-primary)] hover:underline"
               >
                 Use today
               </button>
@@ -127,7 +134,7 @@ export function AgeWorkspace({ criticalNotice }: { criticalNotice?: string }) {
               type="date"
               value={targetDate}
               onChange={(e) => setTargetDate(e.target.value)}
-              className="min-h-[44px] w-full rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-[16px] text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none md:min-h-[40px]"
+              className="min-h-[44px] w-full rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-[16px] text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none"
             />
           </div>
 
@@ -144,7 +151,7 @@ export function AgeWorkspace({ criticalNotice }: { criticalNotice?: string }) {
             />
           ) : null}
 
-          {!birthValid || !targetValid ? (
+          {birthDate && (!birthValid || !targetValid) ? (
             <ErrorMessage message="Enter valid Gregorian calendar dates." />
           ) : res && !res.ok ? (
             <ErrorMessage message={res.error} />
@@ -159,7 +166,9 @@ export function AgeWorkspace({ criticalNotice }: { criticalNotice?: string }) {
           primarySubtext={
             data
               ? `${data.years} years, ${data.months} months, ${data.days} days · Born on ${data.birthDayOfWeek}`
-              : undefined
+              : !birthDate
+                ? "Enter your date of birth to see your age."
+                : undefined
           }
           secondaryResults={
             data
@@ -192,8 +201,8 @@ export function AgeWorkspace({ criticalNotice }: { criticalNotice?: string }) {
           }
           criticalNotice={criticalNotice}
           onReset={() => {
-            setBirthDate("2000-01-01");
-            setTargetDate("2025-01-01");
+            setBirthDate("");
+            setTargetDate(null);
             setFeb29Convention("feb-28");
           }}
         />

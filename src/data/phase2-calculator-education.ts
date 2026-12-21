@@ -17,6 +17,10 @@ interface SimpleEduSpec {
   limitations: string[];
   criticalNotice?: string;
   faqs: { question: string; answer: string }[];
+  referenceTable?: CalculatorEducationalContent["referenceTable"];
+  additionalExamples?: CalculatorEducationalContent["workedExamples"];
+  additionalReferences?: CalculatorEducationalContent["references"];
+  refUrl?: string;
   refLabel: string;
   refSource: string;
   methodologyNote: string;
@@ -34,6 +38,7 @@ function buildEdu(spec: SimpleEduSpec): CalculatorEducationalContent {
       explanation: spec.explanation,
       assumptions: spec.assumptions,
     },
+    referenceTable: spec.referenceTable,
     workedExamples: [
       {
         title: spec.exampleTitle,
@@ -41,12 +46,16 @@ function buildEdu(spec: SimpleEduSpec): CalculatorEducationalContent {
         steps: spec.exampleSteps,
         answer: spec.exampleAnswer,
       },
+      ...(spec.additionalExamples ?? []),
     ],
     resultExplanation: spec.resultExplanation,
     limitations: spec.limitations,
     criticalNotice: spec.criticalNotice,
     faqs: spec.faqs,
-    references: [{ label: spec.refLabel, source: spec.refSource }],
+    references: [
+      { label: spec.refLabel, source: spec.refSource, url: spec.refUrl },
+      ...(spec.additionalReferences ?? []),
+    ],
     methodologyNote: spec.methodologyNote,
   };
 }
@@ -246,12 +255,22 @@ export const PHASE2_CALCULATOR_EDUCATION: Record<string, CalculatorEducationalCo
     assumptions: "Assumes fixed-rate monthly amortizing auto loan.",
     exampleTitle: "Auto Loan with Trade-In Credit",
     exampleInputs:
-      "$35,000 car, $5,000 down, $4,000 trade-in, 7% tax on difference, 6.2% APR, 60 months",
+      "$35,000 car, $5,000 down, $4,000 trade-in, 7% tax on difference, $650 fees, 6.2% annual rate, 60 months",
     exampleSteps: [
       "Taxable base = $31,000 → Tax = $2,170.",
       "Financed principal = $35,000 + $2,170 + $650 fees − $9,000 = $28,820.",
     ],
     exampleAnswer: "$559.86 / month",
+    additionalExamples: [{
+      title: "Car loan EMI on an ₹8 lakh loan",
+      inputsSummary: "₹10,00,000 on-road price, ₹2,00,000 down, 9% fixed annual rate for 60 months",
+      steps: [
+        "Choose INR. Set trade-in, extra tax and fees to zero because the price already includes charges.",
+        "Borrow ₹10,00,000 − ₹2,00,000 = ₹8,00,000. The monthly rate is 9% ÷ 12 = 0.75%.",
+        "The first payment covers ₹6,000 in interest and about ₹10,607 of principal. As the balance falls, more of each payment goes towards principal.",
+      ],
+      answer: "About ₹16,607 per month and ₹1,96,401 in total interest",
+    }],
     resultExplanation:
       "Shows monthly payment, financed principal, total interest paid, and full out-of-pocket vehicle cost without double counting.",
     limitations: [
@@ -572,7 +591,7 @@ export const PHASE2_CALCULATOR_EDUCATION: Record<string, CalculatorEducationalCo
       "Calculate Recurring Deposit (RD) maturity amount, total principal deposited, interest earned, and month-by-month growth schedule under bank quarterly or monthly compounding.",
     howToUse: [
       "Enter monthly deposit amount, annual interest rate, and tenure in months.",
-      "Select bank compounding frequency (Quarterly is standard for Indian RDs).",
+      "Match the compounding frequency and deposit timing to your account terms.",
       "Review maturity value and inspect the monthly deposit schedule.",
     ],
     formulaTitle: "Installment-Level RD Compounding",
@@ -586,23 +605,24 @@ export const PHASE2_CALCULATOR_EDUCATION: Record<string, CalculatorEducationalCo
       "Each monthly deposit compounds separately for its remaining tenure until maturity.",
     assumptions: "Excludes premature withdrawal penalties and TDS tax deductions.",
     exampleTitle: "36-Month ₹5,000 RD at 6.8%",
-    exampleInputs: "₹5,000/month, 6.8% p.a., 36 months, quarterly compounding",
+    exampleInputs: "₹5,000 at the start of each month, 6.8% per year for 36 months, compounded quarterly",
     exampleSteps: [
-      "Total deposited = ₹1,80,000.",
-      "Compounded interest ≈ ₹20,174 → Maturity ≈ ₹2,00,174.",
+      "You deposit ₹5,000 × 36 = ₹1,80,000 in total.",
+      "Each quarter earns 6.8% ÷ 4 = 1.7%. The first deposit grows for 12 quarters and the last for one third of a quarter.",
+      "Add the 36 instalments with their individual growth factors. Together they earn ₹20,058.97 before tax.",
     ],
-    exampleAnswer: "₹2,00,174",
+    exampleAnswer: "₹2,00,058.97 at maturity",
     resultExplanation: "Separates total cash deposited from compounded interest earned.",
     limitations: ["Individual banks may apply specific fractional-quarter day-count conventions."],
     faqs: [
       {
-        question: "Why do Indian banks compound RDs quarterly?",
+        question: "What changes if I deposit at the end of the month?",
         answer:
-          "Indian banking guidelines specify quarterly compounding for standard term and recurring deposits.",
+          "Each deposit earns one month less interest. The final instalment earns no interest because it arrives on the maturity date.",
       },
     ],
-    refLabel: "RBI Term & Recurring Deposit Interest Guidelines",
-    refSource: "Banking Deposit Compounding Standards",
+    refLabel: "Recurring deposit calculation",
+    refSource: "Compound growth of individual instalments",
     methodologyNote: "Calculated via per-installment Decimal.js compounding.",
   }),
 
@@ -652,9 +672,10 @@ export const PHASE2_CALCULATOR_EDUCATION: Record<string, CalculatorEducationalCo
           "Salaried individuals and pensioners receive a ₹75,000 standard deduction under the New Tax Regime.",
       },
     ],
-    refLabel: "Income Tax Act, 1961 & Finance Act 2024 / 2025",
+    refLabel: "Computation of Tax for Individual (AY 2025–26 and AY 2026–27, PDF)",
+    refUrl: "https://incometaxindia.gov.in/Tutorials/79.Computation-of-Tax-for-Individual.pdf",
     refSource: "Income Tax Department, Government of India",
-    methodologyNote: "Backed by versioned static India tax slab configurations.",
+    methodologyNote: "The financial year is when you earn the income. For these years, the assessment year follows it. Select FY 2025–26 for income earned from April 2025 through March 2026.",
   }),
 
   "salary-calculator": buildEdu({
@@ -839,8 +860,21 @@ export const PHASE2_CALCULATOR_EDUCATION: Record<string, CalculatorEducationalCo
     assumptions: "Excludes TDS deductions and premature break penalties.",
     exampleTitle: "5-Year ₹1,00,000 FD at 7% (Quarterly)",
     exampleInputs: "P = ₹1,00,000, Rate = 7%, Tenure = 5 yr, Quarterly compounding",
-    exampleSteps: ["A = 100,000 × (1 + 0.07/4)^(4×5) = ₹1,41,477.82."],
-    exampleAnswer: "₹1,41,477.82",
+    exampleSteps: [
+      "Choose cumulative interest. The quarterly rate is 7% ÷ 4 = 1.75%, so the balance after one quarter is ₹1,01,750.",
+      "Reinvest interest for 20 quarters. ₹1,00,000 × 1.0175²⁰ gives ₹1,41,477.82 before tax.",
+      "Subtract the original deposit to get ₹41,477.82 in interest.",
+    ],
+    exampleAnswer: "₹1,41,477.82 at maturity",
+    additionalExamples: [{
+      title: "What if you take quarterly payouts?",
+      inputsSummary: "Same ₹1,00,000 deposit and 7% rate for five years",
+      steps: [
+        "Each quarter pays ₹1,00,000 × 0.07 ÷ 4 = ₹1,750.",
+        "Over 20 quarters you receive ₹35,000 in interest. The principal stays at ₹1,00,000.",
+      ],
+      answer: "₹6,477.82 less interest than reinvesting, assuming the same rate and no return on payouts",
+    }],
     resultExplanation:
       "Distinguishes principal deposited from cumulative interest growth and effective annual yield.",
     limitations: [
@@ -881,19 +915,33 @@ export const PHASE2_CALCULATOR_EDUCATION: Record<string, CalculatorEducationalCo
     exampleInputs: "Total = ₹11,800, Rate = 18%, Intra-State",
     exampleSteps: ["Base = 11,800 ÷ 1.18 = ₹10,000.", "GST = ₹1,800 (CGST ₹900 + SGST ₹900)."],
     exampleAnswer: "Base ₹10,000 + GST ₹1,800",
+    additionalExamples: [{
+      title: "Add 5% GST to an inter-state sale",
+      inputsSummary: "₹2,400 before tax, assuming the supply qualifies for 5% GST",
+      steps: [
+        "Choose Add GST and Inter-State. IGST is ₹2,400 × 0.05 = ₹120.",
+        "Add the tax once to the base amount. ₹2,400 + ₹120 = ₹2,520.",
+      ],
+      answer: "₹2,520 including ₹120 IGST",
+    }],
     resultExplanation: "Displays exact base price, GST components, and gross invoice total.",
     limitations: [
-      "Luxury/sin goods carrying additional compensation cess require adding cess separately.",
+      "The calculator does not determine your rate or include extra levies. Check the applicable notification for the supply and date.",
     ],
     faqs: [
+      {
+        question: "Which GST rate should I enter?",
+        answer: "The changes effective from 22 September 2025 introduced two main rates of 5% and 18%, with 40% for selected supplies. Some items have other rates or different effective dates. Use the rate that applies to your invoice.",
+      },
       {
         question: "Why isn't removing 18% GST the same as subtracting 18%?",
         answer:
           "18% is applied on the smaller base price, so an inclusive total is 118% of base; you must divide by 1.18.",
       },
     ],
-    refLabel: "Central Board of Indirect Taxes and Customs (CBIC) GST Slabs",
-    refSource: "Goods & Services Tax Council, India",
+    refLabel: "56th GST Council recommendations and effective dates",
+    refSource: "Ministry of Finance, Government of India",
+    refUrl: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163555&lang=2&reg=3",
     methodologyNote: "Uses Decimal.js base-10 rounding for invoice accuracy.",
   }),
 
@@ -1013,6 +1061,7 @@ export const PHASE2_CALCULATOR_EDUCATION: Record<string, CalculatorEducationalCo
       "Select your university grade scale (10.0, 4.0, 4.3, or 5.0).",
       "Enter each semester's SGPA and credit hours, plus optional prior cumulative credits.",
       "Read your updated credit-weighted CGPA and total credits.",
+      "For percentage conversion, select CGPA to percentage. Choose your scheme and enter the 10-point CGPA on your transcript or use the semester result.",
     ],
     formulaTitle: "Credit-Weighted Cumulative GPA",
     latex: "\\text{CGPA} = \\frac{\\sum (\\text{SGPA}_i \\times C_i)}{\\sum C_i}",
@@ -1029,20 +1078,57 @@ export const PHASE2_CALCULATOR_EDUCATION: Record<string, CalculatorEducationalCo
       "Divide by 68 total credits = 8.735 → 8.74.",
     ],
     exampleAnswer: "8.74 / 10.0",
+    additionalExamples: [{
+      title: "Convert a CGPA of 8.74 to a percentage",
+      inputsSummary: "Use the rule for your university and scheme year.",
+      steps: [
+        "VTU schemes from 2015, 2017 and 2018 use (8.74 − 0.75) × 10 = 79.9%.",
+        "Anna University Departments under R-2015, R-2018 and R-2019 use 8.74 × 10 = 87.4%.",
+      ],
+      answer: "79.9% at VTU or 87.4% at Anna University under these schemes",
+    }],
+    referenceTable: {
+      id: "cgpa-percentage",
+      title: "CGPA to percentage by scheme",
+      columns: ["CGPA", "VTU", "Anna University"],
+      rows: [
+        ["6.0", "52.5%", "60%"],
+        ["7.0", "62.5%", "70%"],
+        ["8.0", "72.5%", "80%"],
+        ["8.5", "77.5%", "85%"],
+        ["9.0", "82.5%", "90%"],
+        ["10.0", "92.5%", "100%"],
+      ],
+    },
     resultExplanation: "Displays CGPA rounded to two decimal places plus total earned credits.",
     limitations: [
-      "Universities use distinct formulas (e.g., ×9.5 vs ×10−0.75) for percentage conversion; consult your registrar before converting.",
+      "The VTU column applies only to the 2015, 2017 and 2018 schemes. Anna University figures apply only to University Departments under UG and PG regulations R-2015, R-2018 and R-2019.",
+      "For other schemes, use the conversion on your transcript or ask your registrar.",
     ],
     faqs: [
+      {
+        question: "Can I multiply every CGPA by 10?",
+        answer: "Only if your university specifies that rule for your programme and year. For example, the listed VTU schemes subtract 0.75 before multiplying by 10.",
+      },
+      {
+        question: "Should I average my semester grades?",
+        answer: "A simple average works when the semesters have equal credits. If one term has twice the credits of another, it carries twice the weight.",
+      },
       {
         question: "How is CGPA Calculator different from GPA Calculator?",
         answer:
           "GPA Calculator computes a single term from individual course grades, whereas CGPA Calculator aggregates multiple semester SGPAs.",
       },
     ],
-    refLabel: "Credit-Weighted Academic Standing Formula",
-    refSource: "Higher Education Registrar Standards",
-    methodologyNote: "Reuses verified GPA engine Decimal.js credit-weighting.",
+    refLabel: "CGPA standard formula for 2015, 2017 and 2018",
+    refSource: "Visvesvaraya Technological University",
+    refUrl: "https://vtu.ac.in/en/cgpa-standard-formula/",
+    additionalReferences: [{
+      label: "CGPA conversion for R-2015, R-2018 and R-2019 (PDF)",
+      source: "Anna University, Office of the Additional Controller of Examinations (University Departments)",
+      url: "https://acoe.annauniv.edu/download_forms/student_forms/CGPA_TO_PERCENTAGE_CONVERSION.pdf",
+    }],
+    methodologyNote: "Semester results are rounded to two decimal places. For official applications, use the CGPA printed on your transcript.",
   }),
 
   "area-calculator": buildEdu({
@@ -1458,13 +1544,39 @@ export const PHASE2_CALCULATOR_EDUCATION: Record<string, CalculatorEducationalCo
       "Current attendance = (28 / 40) × 100 = 70%.",
       "Classes needed = ceil((0.75 × 40 − 28) / (1 − 0.75)) = ceil(2 / 0.25) = 8 consecutive classes.",
     ],
-    exampleAnswer: "70% current attendance; 8 consecutive classes needed",
+    exampleAnswer: "Attend the next 8 classes to reach 36 out of 48, exactly 75%.",
+    additionalExamples: [{
+      title: "How many classes can I miss at 80%?",
+      inputsSummary: "32 attended out of 40 held, with a 75% target",
+      steps: [
+        "Miss two classes and attendance becomes 32 ÷ 42 = 76.19%.",
+        "Miss a third and it falls to 32 ÷ 43 = 74.42%.",
+      ],
+      answer: "You can miss the next two classes and stay above 75%.",
+    }],
+    referenceTable: {
+      id: "attendance-75",
+      title: "75% attendance for a fixed class total",
+      columns: ["Total", "Attend at least", "Miss at most"],
+      rows: [20, 30, 40, 50, 60, 75, 80, 100, 120].map((total) => {
+        const minimum = Math.ceil(total * 0.75);
+        return [String(total), String(minimum), String(total - minimum)];
+      }),
+    },
     resultExplanation:
-      "Shows integer class counts rounded up for classes needed and rounded down for classes you can miss.",
+      "Use the table for a fixed course length. Its absence allowance includes classes you already missed. The calculator uses classes held so far and increases the total with each new class.",
     criticalNotice:
       "Institutional attendance policies may treat excused absences, medical leave, or lab sessions separately.",
     limitations: ["Assumes each class session carries equal weight."],
     faqs: [
+      {
+        question: "Can I miss a class if I am exactly at 75%?",
+        answer: "One absence takes you below 75%. If you have attended 30 of 40 classes, attend the next three before missing one. You will then have 33 out of 44, exactly 75%.",
+      },
+      {
+        question: "What if there are fewer classes left than I need?",
+        answer: "Even perfect attendance for the remaining classes would leave you below target. Check your course policy for make-up sessions or excused absences.",
+      },
       {
         question: "How are partial class counts handled?",
         answer:

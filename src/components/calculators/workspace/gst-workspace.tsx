@@ -13,7 +13,7 @@ import { NumericInput } from "@/components/shared/numeric-input";
 import { UnitSelect } from "@/components/shared/unit-select";
 import { formatCurrencyAmount } from "@/lib/calculation/currency";
 
-const INDIA_GST_SLABS = ["0", "5", "12", "18", "28"] as const;
+const GST_PRESETS = ["0", "5", "18", "40"] as const;
 
 export function GstWorkspace({ criticalNotice }: { criticalNotice?: string }) {
   const [mode, setMode] = useState<GstMode>("add");
@@ -23,8 +23,8 @@ export function GstWorkspace({ criticalNotice }: { criticalNotice?: string }) {
 
   const outcome = calculateGst({
     mode,
-    amount: Number(amountStr),
-    ratePercent: Number(rateStr),
+    amount: amountStr.trim() ? Number(amountStr) : NaN,
+    ratePercent: rateStr.trim() ? Number(rateStr) : NaN,
     supplyType,
   });
 
@@ -109,11 +109,13 @@ export function GstWorkspace({ criticalNotice }: { criticalNotice?: string }) {
 
           <div
             className="flex flex-wrap items-center gap-1.5"
-            aria-label="Official India GST slabs"
+            role="group"
+            aria-label="GST rate presets"
           >
-            {INDIA_GST_SLABS.map((slab) => (
+            {GST_PRESETS.map((slab) => (
               <button
                 key={slab}
+                aria-pressed={rateStr === slab}
                 type="button"
                 onClick={() => setRateStr(slab)}
                 className={`min-h-[44px] rounded-[8px] border px-3 text-[13px] font-medium transition-colors ${
@@ -126,6 +128,11 @@ export function GstWorkspace({ criticalNotice }: { criticalNotice?: string }) {
               </button>
             ))}
           </div>
+
+          <p className="calc-description">
+            From 22 September 2025, the main rates are 5% and 18%. The 40% rate applies only to
+            selected supplies. Check the item and invoice date, then enter a custom rate if needed.
+          </p>
 
           {!outcome.ok ? <ErrorMessage message={outcome.error} /> : null}
         </>

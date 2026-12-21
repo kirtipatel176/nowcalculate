@@ -34,6 +34,7 @@ export async function generateMetadata({
   }
   return buildPageMetadata({
     title: `${guide.title} | 500tools`,
+    keywords: [guide.title, `${guide.title} worked example`],
     description: guide.shortDescription,
     path: `/formulas/${guide.slug}`,
   });

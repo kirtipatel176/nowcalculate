@@ -3,6 +3,7 @@ import { HeroSearch } from "@/components/home/hero-search";
 import { PopularSearches } from "@/components/home/popular-searches";
 import { getAvailablePopularSearches } from "@/config/search";
 import { CALCULATORS } from "@/data/calculators";
+import { getPublishedCalculators } from "@/lib/validation/registry";
 import type { CalculatorDefinition } from "@/types/calculator";
 
 interface HeroSectionProps {
@@ -10,6 +11,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ calculators = CALCULATORS }: HeroSectionProps) {
+  const count = getPublishedCalculators(calculators).length;
   const popularSearches = getAvailablePopularSearches(calculators);
 
   return (
@@ -23,7 +25,8 @@ export function HeroSection({ calculators = CALCULATORS }: HeroSectionProps) {
             Free Online Tools and Calculators
           </h1>
           <p className="mt-1.5 max-w-[580px] text-[13.5px] leading-[1.45] text-[var(--color-text-secondary)] md:mt-2 md:text-[15px]">
-            Free calculators, unit converters and everyday tools for math, finance and health.
+            {count > 0 ? <span className="tabular-nums">{count} free</span> : "Free"} calculators
+            and unit converters for money, maths, health and study.
           </p>
 
           <HeroSearch />

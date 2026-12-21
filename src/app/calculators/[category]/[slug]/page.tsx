@@ -46,6 +46,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: calc.seoTitle,
+    keywords: [calc.primaryKeyword ?? calc.name, ...calc.keywords],
     description: calc.seoDescription,
     path: getCalculatorHref(calc),
   });

@@ -5,6 +5,9 @@ const VIEWPORTS = [
 ] as const;
 
 const REPRESENTATIVE_PAGES = [
+  { url: "/calculators/date-and-time/age-calculator/", title: "Age Calculator" },
+  { url: "/calculators/education/attendance-calculator/", title: "Attendance Calculator" },
+  { url: "/calculators/education/cgpa-calculator/", title: "CGPA Calculator" },
   { url: "/calculators/mathematics/percentage-calculator/", title: "Percentage Calculator" },
   { url: "/calculators/mathematics/scientific-calculator/", title: "Scientific Calculator" },
   { url: "/calculators/basic-calculator/basic-calculator/", title: "Basic Calculator" },

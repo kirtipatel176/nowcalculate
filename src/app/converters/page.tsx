@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CalculatorCard } from "@/components/shared/calculator-card";
 import { Container } from "@/components/shared/container";
+import { CALCULATORS } from "@/data/calculators";
 import { CONVERTER_PAIRS } from "@/data/conversions";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
@@ -10,7 +11,7 @@ import {
   buildItemListJsonLd,
   buildWebPageJsonLd,
 } from "@/lib/seo/structured-data";
-import { getCardDescription } from "@/lib/validation/registry";
+import { getCardDescription, getPublishedCalculators } from "@/lib/validation/registry";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Free Online Unit Converters | 500tools",
@@ -20,6 +21,10 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ConvertersPage() {
+  const published = getPublishedCalculators(CALCULATORS);
+  const pairs = CONVERTER_PAIRS.filter((pair) =>
+    published.some((item) => item.category === "unit-conversion" && item.slug === pair.slug)
+  );
   return (
     <main id="main-content" className="py-5 md:py-7">
       <JsonLd
@@ -40,7 +45,7 @@ export default function ConvertersPage() {
       <JsonLd
         data={buildItemListJsonLd({
           name: "Unit Converters",
-          items: CONVERTER_PAIRS.map((pair) => ({
+          items: pairs.map((pair) => ({
             name: pair.title,
             path: `/converters/${pair.slug}`,
           })),
@@ -64,7 +69,7 @@ export default function ConvertersPage() {
           </div>
 
           <div className="sc-card-grid">
-            {CONVERTER_PAIRS.map((pair) => (
+            {pairs.map((pair) => (
               <CalculatorCard
                 key={pair.slug}
                 href={`/converters/${pair.slug}`}
