@@ -311,11 +311,12 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
   },
   {
     slug: "everyday",
+    seoTitle: "Everyday Tools – Timers, Coin Flip & Random Numbers",
     name: "Everyday Tools",
-    shortDescription: "Practical daily calculators for quick decisions and planning.",
+    shortDescription: "Run a countdown, record laps, flip a coin or pick random numbers.",
     icon: "calculator",
     iconColor: "#4F46E5",
     routePrefix: "/calculators",
-    status: "draft",
+    status: "published",
   },
 ] as const;

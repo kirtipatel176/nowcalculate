@@ -25,8 +25,8 @@ export function HeroSection({ calculators = CALCULATORS }: HeroSectionProps) {
             Free Online Tools and Calculators
           </h1>
           <p className="mt-1.5 max-w-[580px] text-[13.5px] leading-[1.45] text-[var(--color-text-secondary)] md:mt-2 md:text-[15px]">
-            {count > 0 ? <span className="tabular-nums">{count} free</span> : "Free"} calculators
-            and unit converters for money, maths, health and study.
+            {count > 0 ? <span className="tabular-nums">{count} free</span> : "Free"} tools
+            for money, maths, health, study and everyday tasks.
           </p>
 
           <HeroSearch />

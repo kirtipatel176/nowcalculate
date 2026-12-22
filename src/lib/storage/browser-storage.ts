@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 export const STORAGE_KEYS = {
   favorites: "500tools:favorites:v1",
   recent: "500tools:recent:v1",
@@ -15,14 +13,33 @@ export const LEGACY_STORAGE_KEYS = {
 const MAX_RECENT_ITEMS = 12;
 const MAX_FAVORITE_ITEMS = 100;
 
-const IdArraySchema = z.array(z.string().min(1).max(100));
+export interface UserPreferences {
+  language: string;
+  measurementSystem?: "metric" | "imperial";
+  advertising?: boolean;
+}
 
-const PreferencesSchema = z.object({
-  language: z.string().min(2).max(10).default("en"),
-  measurementSystem: z.enum(["metric", "imperial"]).optional(),
-});
-
-export type UserPreferences = z.infer<typeof PreferencesSchema>;
+// Storage is read by the site shell on every route. Validate these three
+// fields locally without loading the full registry validator in the browser.
+function parsePreferences(value: unknown): UserPreferences | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const language = "language" in value ? value.language : "en";
+  if (typeof language !== "string" || language.length < 2 || language.length > 10) return null;
+  const result: UserPreferences = { language };
+  if ("measurementSystem" in value && value.measurementSystem !== undefined) {
+    if (value.measurementSystem !== "metric" && value.measurementSystem !== "imperial") return null;
+    result.measurementSystem = value.measurementSystem;
+  }
+  if (
+    Object.hasOwn(value, "advertising") &&
+    "advertising" in value &&
+    value.advertising !== undefined
+  ) {
+    if (typeof value.advertising !== "boolean") return null;
+    result.advertising = value.advertising;
+  }
+  return result;
+}
 
 const DEFAULT_PREFERENCES: UserPreferences = {
   language: "en",
@@ -56,8 +73,10 @@ function readJsonArray(key: string, legacyKey?: string): string[] {
       return [];
     }
     const parsed: unknown = JSON.parse(raw);
-    const validated = IdArraySchema.safeParse(parsed);
-    return validated.success ? validated.data : [];
+    return Array.isArray(parsed) &&
+      parsed.every((id: unknown) => typeof id === "string" && id.length > 0 && id.length <= 100)
+      ? parsed
+      : [];
   } catch {
     return [];
   }
@@ -131,8 +150,7 @@ export function getUserPreferences(): UserPreferences {
       return DEFAULT_PREFERENCES;
     }
     const parsed: unknown = JSON.parse(raw);
-    const validated = PreferencesSchema.safeParse(parsed);
-    return validated.success ? validated.data : DEFAULT_PREFERENCES;
+    return parsePreferences(parsed) ?? DEFAULT_PREFERENCES;
   } catch {
     return DEFAULT_PREFERENCES;
   }
@@ -140,8 +158,7 @@ export function getUserPreferences(): UserPreferences {
 
 export function updateUserPreferences(partial: Partial<UserPreferences>): UserPreferences {
   const current = getUserPreferences();
-  const merged = PreferencesSchema.safeParse({ ...current, ...partial });
-  const next = merged.success ? merged.data : current;
+  const next = parsePreferences({ ...current, ...partial }) ?? current;
   writeJsonValue(STORAGE_KEYS.preferences, next);
   return next;
 }

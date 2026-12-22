@@ -38,7 +38,7 @@ describe("Homepage Hero & Search Integration", () => {
       screen.getByRole("heading", { level: 1, name: "Free Online Tools and Calculators" })
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Free calculators and unit converters for money, maths, health and study.")
+      screen.getByText("Free tools for money, maths, health, study and everyday tasks.")
     ).toBeInTheDocument();
     expect(
       screen.getByPlaceholderText("Search calculators, converters and tools...")

@@ -41,6 +41,9 @@ test.describe("Compact Individual Calculator Pages", () => {
       page.getByRole("heading", { level: 1, name: "Percentage Calculator" })
     ).toBeVisible();
 
+    // Wait for the visit effect so the first edit reaches the hydrated calculator.
+    await page.waitForFunction(() => localStorage.getItem("500tools:recent:v1") !== null);
+
     // Update Percentage input -> updates live results and calculation steps
     const pctInput = page.getByLabel("Percentage", { exact: true });
     await pctInput.fill("20");

@@ -10,6 +10,7 @@ import {
   getCalculatorHref,
   getCardDescription,
   getPopularPublishedCalculators,
+  getPublishedCalculators,
 } from "@/lib/validation/registry";
 import { cn } from "@/lib/utils";
 import type { CalculatorDefinition } from "@/types/calculator";
@@ -46,6 +47,7 @@ function matchesPopularTab(calc: CalculatorDefinition, tab: PopularTabId): boole
   if (tab === "education") return calc.category === "education";
   if (tab === "converters") return calc.category === "unit-conversion";
   return (
+    calc.category === "everyday" ||
     calc.category === "basic-calculator" ||
     calc.category === "date-and-time" ||
     calc.category === "shopping" ||
@@ -61,15 +63,23 @@ export function PopularCalculators({ calculators = CALCULATORS }: PopularCalcula
   const [activeFilter, setActiveFilter] = useState<PopularTabId>("all");
   const popular = getPopularPublishedCalculators(calculators);
 
-  if (popular.length === 0) {
+  const additions = getPublishedCalculators(calculators).filter(
+    (calc) => calc.isNew && !calc.popular
+  );
+  const byCategory = [...popular, ...additions];
+
+  if (byCategory.length === 0) {
     return null;
   }
 
   const visibleTabs = FILTER_TABS.filter(
-    (tab) => tab.id === "all" || popular.some((calc) => matchesPopularTab(calc, tab.id))
+    (tab) => tab.id === "all" || byCategory.some((calc) => matchesPopularTab(calc, tab.id))
   );
 
-  const filtered = popular.filter((calc) => matchesPopularTab(calc, activeFilter));
+  const filtered =
+    activeFilter === "all"
+      ? (popular.length ? popular : additions).slice(0, 15)
+      : byCategory.filter((calc) => matchesPopularTab(calc, activeFilter));
 
   return (
     <section aria-labelledby="popular-calculators-heading" className="py-4 md:py-5">
@@ -117,7 +127,7 @@ export function PopularCalculators({ calculators = CALCULATORS }: PopularCalcula
           </div>
 
           <div className="sc-card-grid">
-            {filtered.slice(0, 15).map((calc) => (
+            {filtered.map((calc) => (
               <CalculatorCard
                 key={calc.id}
                 href={getCalculatorHref(calc)}

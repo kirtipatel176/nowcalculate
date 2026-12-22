@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getToolIconEntry } from "@/config/icons";
 import { NAVIGATION_ITEMS } from "@/config/navigation";
 import { CATEGORIES } from "@/data/categories";
-import { getPublishedCategories } from "@/lib/validation/registry";
+import { getCategoryHref, getPublishedCategories } from "@/lib/published-tools";
 import type { CategoryDefinition } from "@/types/calculator";
 
 interface CategoryMenuProps {
@@ -63,7 +63,7 @@ export function CategoryMenu({
             return (
               <li key={category.slug}>
                 <Link
-                  href={`${category.routePrefix}/${category.slug}`}
+                  href={getCategoryHref(category)}
                   onClick={onNavigate}
                   className="flex min-h-[44px] items-center gap-3 rounded-[8px] px-2.5 py-2 transition-colors duration-150 hover:bg-[var(--color-selected-bg)] hover:text-[var(--color-primary)]"
                 >

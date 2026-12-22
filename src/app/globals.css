@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./learning.css";
 
 :root {
   --color-primary: #2563eb;

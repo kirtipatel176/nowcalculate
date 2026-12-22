@@ -1,3 +1,4 @@
+import { learningGuide } from "./learning-guides";
 import type { CalculatorEducationalContent } from "@/types/calculator";
 import { CONVERTER_EDUCATION } from "./converter-education";
 import { PHASE2_CALCULATOR_EDUCATION } from "./phase2-calculator-education";
@@ -1346,5 +1347,5 @@ const CALCULATOR_ONLY_EDUCATION: Record<string, CalculatorEducationalContent> = 
 };
 
 export function getCalculatorEducation(id: string): CalculatorEducationalContent | undefined {
-  return CALCULATOR_ONLY_EDUCATION[id] ?? CONVERTER_EDUCATION[id];
+  return CALCULATOR_ONLY_EDUCATION[id] ?? CONVERTER_EDUCATION[id] ?? learningGuide(id);
 }

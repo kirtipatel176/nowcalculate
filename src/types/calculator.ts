@@ -112,6 +112,7 @@ export interface FormulaVariable {
 }
 
 export interface FormulaSpec {
+  nativeMath?: boolean;
   title?: string;
   latex: string;
   variables: readonly FormulaVariable[];

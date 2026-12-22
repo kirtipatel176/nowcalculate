@@ -9,8 +9,9 @@ interface CalculatorFormulaProps {
   secondaryFormula?: FormulaSpec;
 }
 
-function renderDisplayLatex(latex: string): string {
-  return katex.renderToString(latex, {
+function renderDisplayLatex(spec: FormulaSpec): string {
+  return katex.renderToString(spec.latex, {
+    output: spec.nativeMath ? "mathml" : "htmlAndMathml",
     displayMode: true,
     throwOnError: false,
     strict: "ignore",
@@ -25,8 +26,10 @@ function FormulaBlock({ spec }: { spec: FormulaSpec }) {
 
       <div className="calc-formula-math overflow-x-auto rounded-[8px] border border-[var(--color-border)] bg-[var(--color-bg-page)] px-3 py-2.5">
         <div
+          className={spec.nativeMath ? "native-formula" : undefined}
+          role="group"
           aria-label={spec.title ?? "Mathematical formula"}
-          dangerouslySetInnerHTML={{ __html: renderDisplayLatex(spec.latex) }}
+          dangerouslySetInnerHTML={{ __html: renderDisplayLatex(spec) }}
         />
       </div>
 

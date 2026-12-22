@@ -29,7 +29,7 @@ import {
 } from "@/config/navigation";
 import { CATEGORIES } from "@/data/categories";
 import { cn } from "@/lib/utils";
-import { getPublishedCategories } from "@/lib/validation/registry";
+import { getCategoryHref, getPublishedCategories } from "@/lib/published-tools";
 
 export function MobileNavigation() {
   const pathname = usePathname();
@@ -96,7 +96,7 @@ export function MobileNavigation() {
   const homeActive = isRouteActive(pathname, "/");
 
   return (
-    <div className="lg:hidden">
+    <div className="@min-[1024px]/site-header:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -283,7 +283,7 @@ export function MobileNavigation() {
                             return (
                               <li key={category.slug}>
                                 <Link
-                                  href={`${category.routePrefix}/${category.slug}`}
+                                  href={getCategoryHref(category)}
                                   onClick={() => setIsOpen(false)}
                                   className="flex min-h-[44px] items-center gap-3 rounded-[8px] px-3 text-[14px] text-[var(--color-text-primary)] hover:bg-[var(--color-selected-bg)]"
                                 >

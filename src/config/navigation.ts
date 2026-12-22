@@ -150,6 +150,8 @@ export const CALCULATOR_DISCOVER_LINKS: readonly DiscoverLinkItem[] = [
 ] as const;
 
 export const QUICK_ACCESS_CALCULATOR_IDS: readonly string[] = [
+  "online-timer",
+  "word-counter",
   "basic-calculator",
   "scientific-calculator",
   "age-calculator",

@@ -39,6 +39,31 @@ describe("Browser storage utilities", () => {
     expect(getUserPreferences()).toEqual({ language: "en" });
   });
 
+  it("retains only supported preferences and rejects malformed IDs or consent", () => {
+    for (const value of [
+      { advertising: "true" },
+      { language: "x" },
+      { measurementSystem: "other" },
+      [],
+    ]) {
+      localStorage.setItem(STORAGE_KEYS.preferences, JSON.stringify(value));
+      expect(getUserPreferences()).toEqual({ language: "en" });
+    }
+    localStorage.setItem(
+      STORAGE_KEYS.preferences,
+      JSON.stringify({ language: "gu", advertising: false, text: "draft" })
+    );
+    expect(updateUserPreferences({ measurementSystem: "metric" })).toEqual({
+      language: "gu",
+      measurementSystem: "metric",
+      advertising: false,
+    });
+    for (const value of [[""], ["x".repeat(101)], ["valid", 1]]) {
+      localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(value));
+      expect(getFavoriteCalculatorIds()).toEqual([]);
+    }
+  });
+
   it("handles unavailable localStorage without throwing", () => {
     const getItemSpy = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("SecurityError");

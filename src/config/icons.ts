@@ -1,5 +1,13 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  ChartSpline,
+  TimerReset,
+  Dices,
+  Network,
+  Combine,
+  Layers,
+  TextCursorInput,
+  CircleCheck,
   Activity,
   ArrowLeftRight,
   Atom,
@@ -66,6 +74,16 @@ import {
 } from "lucide-react";
 
 export const TOOL_ICON_IDS = [
+  "tool-prime-number-checker",
+  "tool-word-counter",
+  "tool-lcm-calculator",
+  "tool-gcf-calculator",
+  "tool-factor-calculator",
+  "tool-random-number-generator",
+  "tool-coin-flip",
+  "tool-online-stopwatch",
+  "tool-graphing-calculator",
+  "tool-online-timer",
   "calculator",
   "wallet",
   "percent",
@@ -141,6 +159,66 @@ export interface ToolIconEntry {
 }
 
 export const TOOL_ICON_REGISTRY: Record<ToolIconId, ToolIconEntry> = {
+  "tool-prime-number-checker": {
+    id: "tool-prime-number-checker",
+    label: "Prime Number Checker",
+    icon: CircleCheck,
+    defaultColor: "#9333EA",
+  },
+  "tool-word-counter": {
+    id: "tool-word-counter",
+    label: "Word Counter",
+    icon: TextCursorInput,
+    defaultColor: "#0F766E",
+  },
+  "tool-lcm-calculator": {
+    id: "tool-lcm-calculator",
+    label: "LCM Calculator",
+    icon: Layers,
+    defaultColor: "#EA580C",
+  },
+  "tool-gcf-calculator": {
+    id: "tool-gcf-calculator",
+    label: "GCF Calculator",
+    icon: Combine,
+    defaultColor: "#4F46E5",
+  },
+  "tool-factor-calculator": {
+    id: "tool-factor-calculator",
+    label: "Factor Calculator",
+    icon: Network,
+    defaultColor: "#0891B2",
+  },
+  "tool-random-number-generator": {
+    id: "tool-random-number-generator",
+    label: "Random Number Generator",
+    icon: Dices,
+    defaultColor: "#DB2777",
+  },
+  "tool-coin-flip": {
+    id: "tool-coin-flip",
+    label: "Coin Flip",
+    icon: Coins,
+    defaultColor: "#B45309",
+  },
+  "tool-online-stopwatch": {
+    id: "tool-online-stopwatch",
+    label: "Online Stopwatch",
+    icon: TimerReset,
+    defaultColor: "#2563EB",
+  },
+  "tool-graphing-calculator": {
+    id: "tool-graphing-calculator",
+    label: "Graphing Calculator",
+    icon: ChartSpline,
+    defaultColor: "#7C3AED",
+  },
+  "tool-online-timer": {
+    id: "tool-online-timer",
+    label: "Online Timer",
+    icon: Timer,
+    defaultColor: "#DC2626",
+  },
   calculator: {
     id: "calculator",
     label: "Basic Calculator",

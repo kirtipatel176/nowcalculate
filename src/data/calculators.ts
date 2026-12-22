@@ -1,3 +1,4 @@
+import { LEARNING_TOOLS } from "./learning-tools";
 import type { CalculatorDefinition } from "@/types/calculator";
 
 /**
@@ -311,7 +312,7 @@ export const CALCULATORS: readonly CalculatorDefinition[] = [
     publishedAt: "2026-12-14",
     lastReviewedAt: "2026-12-14",
     formulaIds: [],
-    relatedIds: ["basic-calculator", "percentage-calculator"],
+    relatedIds: ["graphing-calculator", "basic-calculator", "percentage-calculator"],
     implementationId: "scientific-calculator",
   },
   {
@@ -732,7 +733,7 @@ export const CALCULATORS: readonly CalculatorDefinition[] = [
     publishedAt: "2026-12-15",
     lastReviewedAt: "2026-12-15",
     formulaIds: [],
-    relatedIds: ["fraction-calculator", "percentage-calculator"],
+    relatedIds: ["gcf-calculator", "fraction-calculator", "percentage-calculator"],
     implementationId: "ratio-calculator",
   },
   {
@@ -783,7 +784,7 @@ export const CALCULATORS: readonly CalculatorDefinition[] = [
     publishedAt: "2026-12-15",
     lastReviewedAt: "2026-12-15",
     formulaIds: [],
-    relatedIds: ["gpa-calculator", "cgpa-calculator", "attendance-calculator"],
+    relatedIds: ["word-counter", "gpa-calculator", "cgpa-calculator", "attendance-calculator"],
     implementationId: "grade-calculator",
   },
   {
@@ -910,7 +911,7 @@ export const CALCULATORS: readonly CalculatorDefinition[] = [
     publishedAt: "2026-12-15",
     lastReviewedAt: "2026-12-15",
     formulaIds: [],
-    relatedIds: ["ratio-calculator", "percentage-calculator"],
+    relatedIds: ["lcm-calculator", "ratio-calculator", "percentage-calculator"],
     implementationId: "fraction-calculator",
   },
   {
@@ -935,7 +936,7 @@ export const CALCULATORS: readonly CalculatorDefinition[] = [
     publishedAt: "2026-12-15",
     lastReviewedAt: "2026-12-15",
     formulaIds: [],
-    relatedIds: ["time-duration-calculator", "date-calculator"],
+    relatedIds: ["online-stopwatch", "time-duration-calculator", "date-calculator"],
     implementationId: "hours-calculator",
   },
   {
@@ -1087,7 +1088,7 @@ export const CALCULATORS: readonly CalculatorDefinition[] = [
     publishedAt: "2026-12-15",
     lastReviewedAt: "2026-12-15",
     formulaIds: [],
-    relatedIds: ["hours-calculator", "date-calculator"],
+    relatedIds: ["online-timer", "hours-calculator", "date-calculator"],
     implementationId: "time-duration-calculator",
   },
   {
@@ -1113,7 +1114,7 @@ export const CALCULATORS: readonly CalculatorDefinition[] = [
     publishedAt: "2026-12-15",
     lastReviewedAt: "2026-12-15",
     formulaIds: [],
-    relatedIds: ["standard-deviation-calculator", "percentage-calculator"],
+    relatedIds: ["random-number-generator", "standard-deviation-calculator", "percentage-calculator"],
     implementationId: "average-calculator",
   },
   {
@@ -1543,4 +1544,5 @@ export const CALCULATORS: readonly CalculatorDefinition[] = [
     relatedIds: ["grade-calculator", "gpa-calculator", "cgpa-calculator", "percentage-calculator"],
     implementationId: "attendance-calculator",
   },
+  ...LEARNING_TOOLS,
 ] as const;

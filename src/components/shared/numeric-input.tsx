@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 interface NumericInputProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
-  "type" | "inputMode"
+  "type"
 > {
   id: string;
   label: string;

@@ -1,0 +1,373 @@
+/* Render the classroom formulas using the browser's local math typeface. */
+.native-formula .katex {
+  font: inherit;
+}
+.native-formula math {
+  font-family: math;
+  margin-block: 0.35em;
+}
+.workbench {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.workbench * {
+  min-width: 0;
+}
+.workbench .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.workbench .stack > * {
+  flex-shrink: 0;
+}
+.workbench p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.workbench .actions,
+.workbench .chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.workbench :is(button, summary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+.workbench button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  min-width: 44px;
+  background: var(--color-surface);
+}
+.workbench button:hover:enabled,
+.workbench button[aria-pressed="true"] {
+  background: var(--color-selected-bg);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.workbench .primary {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+.workbench .primary:hover:enabled {
+  background: var(--color-primary-hover);
+  color: var(--color-surface);
+}
+.workbench button:disabled,
+.workbench fieldset:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.workbench label {
+  font-size: 13px;
+  display: block;
+  font-weight: 500;
+}
+.workbench :is(input:not([type="checkbox"], [type="range"], [class]), textarea, select) {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  font-weight: 500;
+  background: var(--color-surface);
+  color: inherit;
+  font-size: 16px;
+  border-radius: 8px;
+  min-height: 44px;
+}
+.workbench .check {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+}
+.workbench input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+}
+.workbench :is(progress, input[type="range"]) {
+  display: block;
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+.workbench input[type="range"] {
+  height: 44px;
+}
+.workbench [role="alert"] {
+  color: var(--color-error);
+}
+.workbench details {
+  border-top: 1px solid var(--color-border);
+}
+.workbench summary {
+  width: 100%;
+  justify-content: space-between;
+  color: var(--color-primary);
+}
+.workbench summary::after {
+  content: "+";
+  font-size: 20px;
+}
+.workbench details[open] > summary::after {
+  content: "−";
+}
+.workbench .readout,
+.workbench .totals {
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  background: var(--color-selected-bg);
+  border-radius: 8px;
+}
+.workbench .readout strong,
+.workbench .totals strong {
+  display: block;
+}
+.workbench .readout strong.small-list {
+  font-size: 18px;
+  max-height: 220px;
+  overflow: auto;
+}
+.workbench .chips span {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-page);
+  border-radius: 7px;
+}
+.workbench .branch {
+  color: var(--color-primary);
+  padding-inline-start: 10px;
+}
+.workbench .pair,
+.workbench .triple,
+.workbench .presets,
+.workbench .totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.workbench .triple,
+.workbench .presets {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.workbench .scroll-list {
+  max-height: 270px;
+  overflow: auto;
+}
+.workbench table {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+}
+.workbench :is(td, th) {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--color-border);
+}
+.workbench th {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+.workbench .fast {
+  color: var(--color-success);
+}
+.workbench .slow {
+  color: var(--color-warning);
+}
+.workbench dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.workbench dd {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.workbench .coin {
+  width: min(100%, 190px);
+  align-self: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coin.tossed {
+    animation: toss 0.35s ease-out;
+  }
+}
+@keyframes toss {
+  from {
+    transform: rotateX(360deg);
+  }
+  to {
+    transform: rotateX(0);
+  }
+}
+.workbench:has(.plot-layout):not(.expanded) {
+  position: relative;
+}
+.workbench:has(.plot-layout):not(.expanded) .expand {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+}
+.workbench .plot-layout h2 {
+  line-height: 44px;
+}
+@container (min-width: 770px) {
+  .workbench .plot-results > .actions {
+    padding-right: 48px;
+  }
+}
+.workbench .expand {
+  justify-self: end;
+  padding: 6px;
+}
+.workbench.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100dvh;
+  overflow: auto;
+  align-content: center;
+  align-content: safe center;
+  border-radius: 0;
+}
+body:has(.workbench.expanded) {
+  overflow: hidden;
+}
+.workbench .dial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  width: min(95%, 320px);
+  aspect-ratio: 1;
+  margin: auto;
+  container-type: inline-size;
+}
+.dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dial strong {
+  font-size: 16cqw;
+  letter-spacing: -0.025em;
+}
+.workbench .stop-time {
+  font-size: clamp(30px, 9vw, 86px);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.workbench .split > :nth-child(2) {
+  border-top: 1px solid var(--color-border);
+  padding-top: 14px;
+}
+@media (min-width: 1024px) {
+  .workbench .split > :nth-child(2) {
+    border-top: 0;
+    padding-top: 0;
+    border-left: 1px solid var(--color-border);
+    padding-left: 20px;
+  }
+}
+.workbench .writing,
+.workbench .plot-layout {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.workbench .equation {
+  display: grid;
+  grid-template-columns: 44px 44px minmax(0, 1fr) 44px;
+  gap: 5px;
+  align-items: center;
+}
+.workbench .equation input {
+  margin: 0;
+}
+.workbench :is(.scroll-list, .small-list, .plot):focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.workbench .plot {
+  width: 100%;
+  height: clamp(280px, 50vh, 520px);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.workbench.expanded .plot {
+  height: 70vh;
+}
+.workbench textarea {
+  height: clamp(240px, 42vh, 560px);
+  padding: 16px;
+  line-height: 1.65;
+  resize: vertical;
+}
+.workbench.expanded textarea {
+  height: 60vh;
+}
+@container (min-width: 770px) {
+  .workbench .writing {
+    grid-template-columns: 1.9fr 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .workbench .editor {
+    grid-area: 1/1/3/2;
+  }
+  .workbench .plot-layout {
+    grid-template-columns: minmax(285px, 32fr) minmax(0, 68fr);
+    grid-template-rows: auto 1fr;
+  }
+  .workbench .plot-results {
+    grid-area: 1/2/3/3;
+  }
+}
+@container (width < 770px) {
+  .workbench .plot-settings {
+    order: 1;
+  }
+  .workbench .plot-layout {
+    gap: 12px;
+  }
+  .workbench .plot-results button {
+    padding-inline: 8px;
+  }
+  .workbench .plot {
+    height: clamp(240px, 39vh, 390px);
+  }
+}
+@container (max-width: 480px) {
+  .workbench .triple.readout {
+    grid-template-columns: 1fr;
+  }
+  .workbench .triple.readout > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .workbench .presets button {
+    padding-inline: 4px;
+  }
+}

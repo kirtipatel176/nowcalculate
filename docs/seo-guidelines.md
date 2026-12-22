@@ -10,7 +10,7 @@
 
 ## 2. Metadata & Registry Rules
 
-- All 54 published tools (46 calculators and 8 unit converters) store `seoTitle`, `seoDescription`, `primaryKeyword`, `keywords`, `status`, and `lastReviewedAt` in `src/data/calculators.ts`.
+- All 64 published tools (51 calculators, 8 unit converters and 5 utilities) store `seoTitle`, `seoDescription`, `primaryKeyword`, `keywords`, `status`, and `lastReviewedAt` in `src/data/calculators.ts` and `src/data/learning-tools.ts`.
 - Never append a duplicate `| 500tools` suffix on calculator/converter detail routes.
 - Only `status: "published"` tools and categories with at least one published tool appear in `sitemap.xml`, navigation, and search.
 - Utility and development routes (`/design-system`, `/search`, `/favorites`, `/recent`) always carry `noIndex: true` and are excluded from `sitemap.xml`.

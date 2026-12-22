@@ -140,7 +140,9 @@ export function CalculatorPageLayout({
               className="space-y-3 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface)] p-3 md:p-4"
             >
               <WorkedExample examples={education.workedExamples} />
-              <ResultExplanation explanation={education.resultExplanation} />
+              {education.resultExplanation && (
+                <ResultExplanation explanation={education.resultExplanation} />
+              )}
             </section>
           ) : null}
 

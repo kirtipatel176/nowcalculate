@@ -8,7 +8,7 @@ import { SITE_CONFIG } from "@/config/site";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-surface)]">
+    <header className="@container/site-header sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-surface)]">
       <Container>
         <div className="flex h-[54px] items-center justify-between gap-3 md:h-[58px] lg:h-[60px]">
           <Link
@@ -19,7 +19,7 @@ export function SiteHeader() {
             <BrandLogo variant="full" />
           </Link>
 
-          <div className="hidden min-w-0 lg:flex lg:items-center">
+          <div className="hidden min-w-0 items-center @min-[1024px]/site-header:flex">
             <DesktopNavigation />
           </div>
 

@@ -12,7 +12,7 @@ test.describe("Phase 03 Homepage Hero & Universal Search", () => {
     const h1 = page.getByRole("heading", { level: 1, name: "Free Online Tools and Calculators" });
     await expect(h1).toBeVisible();
     await expect(
-      page.getByText(/54 free calculators and unit converters for money, maths, health and study/)
+      page.getByText(/64 free tools for money, maths, health, study and everyday tasks/)
     ).toBeVisible();
     const popular = page.getByRole("navigation", { name: "Popular searches" });
     for (const name of ["Attendance", "CGPA"]) {

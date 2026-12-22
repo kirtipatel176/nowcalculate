@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { Bookmark } from "lucide-react";
 import {
   getFavoriteCalculatorIds,
@@ -14,6 +15,7 @@ interface FavoriteButtonProps {
 }
 
 export function FavoriteButton({ calculatorId, calculatorName }: FavoriteButtonProps) {
+  const hydrated = useHydrated();
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
@@ -31,6 +33,7 @@ export function FavoriteButton({ calculatorId, calculatorName }: FavoriteButtonP
   return (
     <button
       type="button"
+      disabled={!hydrated}
       aria-pressed={saved}
       onClick={handleToggle}
       aria-label={saved ? `Remove ${calculatorName} from saved` : `Save ${calculatorName}`}

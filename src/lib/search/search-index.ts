@@ -3,7 +3,7 @@ import { CALCULATOR_SYNONYMS } from "@/config/search";
 import { CALCULATORS } from "@/data/calculators";
 import { CATEGORIES } from "@/data/categories";
 import { normalizeQuery } from "@/lib/search/normalize-query";
-import { getCalculatorHref, getPublishedCalculators } from "@/lib/validation/registry";
+import { getCalculatorHref, getPublishedCalculators } from "@/lib/published-tools";
 import type { CalculatorDefinition, CategoryDefinition } from "@/types/calculator";
 
 export interface SearchableCalculator {

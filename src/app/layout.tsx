@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -8,6 +7,22 @@ import { SITE_CONFIG } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildWebsiteJsonLd } from "@/lib/seo/structured-data";
 import "./globals.css";
+
+// Keep the existing Geist typefaces available without forcing two downloads
+// on system-font workspaces and devices that use their native UI fonts.
+const GeistSans = localFont({
+  src: "../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+  preload: false,
+});
+const GeistMono = localFont({
+  src: "../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  adjustFontFallback: false,
+  weight: "100 900",
+  preload: false,
+});
 
 export const viewport: Viewport = {
   themeColor: SITE_CONFIG.themeColor,

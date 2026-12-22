@@ -12,9 +12,9 @@ import { CALCULATORS } from "@/data/calculators";
 import { getPublishedCalculators } from "@/lib/validation/registry";
 
 describe("Individual calculator educational registry coverage", () => {
-  it("provides verified educational content for all 50 published calculators and converters", () => {
+  it("provides verified educational content for all 64 published calculators and converters", () => {
     const published = getPublishedCalculators(CALCULATORS);
-    expect(published.length).toBe(54);
+    expect(published.length).toBe(64);
 
     for (const calc of published) {
       const edu = getCalculatorEducation(calc.id);
@@ -116,7 +116,12 @@ describe("Compact calculator page layout, KaTeX, steps, table & FAQ", () => {
     expect(container.querySelector(".katex")).not.toBeNull();
 
     // Calculation steps accordion works interactively
-    const stepsBtn = await screen.findByRole("button", { name: "Calculation steps" });
+    // The selected workspace now loads its own chunk.
+    const stepsBtn = await screen.findByRole(
+      "button",
+      { name: "Calculation steps" },
+      { timeout: 3000 }
+    );
     expect(stepsBtn).toHaveAttribute("aria-expanded", "false");
     await user.click(stepsBtn);
     expect(stepsBtn).toHaveAttribute("aria-expanded", "true");

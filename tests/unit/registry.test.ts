@@ -56,8 +56,8 @@ describe("Calculator registry validation", () => {
     expect(getPublishedCalculators(withPublished)).toHaveLength(1);
     expect(getPopularPublishedCalculators(withPublished)).toHaveLength(1);
 
-    // Ensure all 50 published calculators/converters appear while SAMPLE_CALCULATORS (draft) stay excluded
-    expect(getPublishedCalculators(CALCULATORS)).toHaveLength(54);
+    // Ensure all 64 published calculators/converters appear while SAMPLE_CALCULATORS (draft) stay excluded
+    expect(getPublishedCalculators(CALCULATORS)).toHaveLength(64);
     expect(getPublishedCalculators(CALCULATORS).some((c) => c.id === "mortgage-calculator")).toBe(
       true
     );

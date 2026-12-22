@@ -1,5 +1,5 @@
 import { CALCULATORS } from "@/data/calculators";
-import { getCalculatorHref, getPublishedCalculators } from "@/lib/validation/registry";
+import { getCalculatorHref, getPublishedCalculators } from "@/lib/published-tools";
 import type { CalculatorDefinition } from "@/types/calculator";
 
 export const SEARCH_CONFIG = {

@@ -11,13 +11,17 @@ import {
   LayoutGrid,
   type LucideIcon,
 } from "lucide-react";
-import { CalculatorMenu } from "@/components/layout/mega-menu/calculator-menu";
+import dynamic from "next/dynamic";
 import { CategoryMenu } from "@/components/layout/mega-menu/category-menu";
 import { ConverterMenu } from "@/components/layout/mega-menu/converter-menu";
 import { NavigationLink } from "@/components/layout/navigation-link";
 import { getPublishedDesktopNavItems, isRouteActive } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import type { MegaMenuId } from "@/types/navigation";
+
+const CalculatorMenu = dynamic(() =>
+  import("@/components/layout/mega-menu/calculator-menu").then((m) => m.CalculatorMenu)
+);
 
 const NAV_ICON_MAP: Record<string, { icon: LucideIcon; color: string }> = {
   home: { icon: Home, color: "#2563EB" },

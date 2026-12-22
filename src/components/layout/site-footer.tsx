@@ -9,7 +9,7 @@ import { getToolIconEntry } from "@/config/icons";
 import { SITE_CONFIG } from "@/config/site";
 import { CATEGORIES } from "@/data/categories";
 import { cn } from "@/lib/utils";
-import { getCategoryHref, getPublishedCategories } from "@/lib/validation/registry";
+import { getCategoryHref, getPublishedCategories } from "@/lib/published-tools";
 
 interface FooterLink {
   label: string;
@@ -79,13 +79,13 @@ export function SiteFooter() {
   }
 
   return (
-    <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)]">
+    <footer className="@container/site-footer border-t border-[var(--color-border)] bg-[var(--color-surface)]">
       <Container>
-        <div className="py-7 md:py-9">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="py-7 @min-[768px]/site-footer:py-9">
+          <div className="grid grid-cols-1 gap-8 @min-[1024px]/site-footer:grid-cols-12">
             {/* Left brand & tagline column */}
-            <div className="space-y-4 lg:col-span-4">
-              <p className="text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--color-text-primary)] md:text-[26px]">
+            <div className="space-y-4 @min-[1024px]/site-footer:col-span-4">
+              <p className="text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--color-text-primary)] @min-[768px]/site-footer:text-[26px]">
                 Everyday tools.
                 <br />
                 One place.
@@ -105,19 +105,19 @@ export function SiteFooter() {
             </div>
 
             {/* Right desktop & tablet area: 3-column Calculator Categories + 3-column utility links */}
-            <div className="hidden space-y-8 md:block lg:col-span-8">
+            <div className="hidden space-y-8 @min-[768px]/site-footer:block @min-[1024px]/site-footer:col-span-8">
               <div className="space-y-3">
                 <p className="text-[14px] font-semibold text-[var(--color-text-primary)]">
                   Calculator Categories
                 </p>
-                <ul className="grid grid-cols-2 gap-x-6 gap-y-2 lg:grid-cols-3">
+                <ul className="grid grid-cols-2 gap-x-6 gap-y-2 @min-[1024px]/site-footer:grid-cols-3">
                   {publishedCategories.slice(0, 11).map((cat) => {
                     const Icon = getToolIconEntry(cat.icon).icon;
                     return (
                       <li key={cat.slug}>
                         <Link
                           href={getCategoryHref(cat)}
-                          className="group inline-flex min-h-[32px] items-center gap-2.5 text-[14px] text-[var(--color-text-secondary)] transition-colors duration-150 hover:text-[var(--color-primary)]"
+                          className="group inline-flex min-h-[44px] max-w-full items-center gap-2.5 text-[14px] text-[var(--color-text-secondary)] transition-colors duration-150 hover:text-[var(--color-primary)]"
                         >
                           <Icon
                             size={16}
@@ -125,7 +125,7 @@ export function SiteFooter() {
                             aria-hidden="true"
                             className="shrink-0 text-[var(--color-primary)]"
                           />
-                          <span className="truncate">{cat.name}</span>
+                          <span className="min-w-0 break-words">{cat.name}</span>
                         </Link>
                       </li>
                     );
@@ -133,7 +133,7 @@ export function SiteFooter() {
                   <li>
                     <Link
                       href="/categories"
-                      className="group inline-flex min-h-[32px] items-center gap-2.5 text-[14px] font-medium text-[var(--color-text-primary)] transition-colors duration-150 hover:text-[var(--color-primary)]"
+                      className="group inline-flex min-h-[44px] max-w-full items-center gap-2.5 text-[14px] font-medium text-[var(--color-text-primary)] transition-colors duration-150 hover:text-[var(--color-primary)]"
                     >
                       <LayoutGrid
                         size={16}
@@ -147,7 +147,7 @@ export function SiteFooter() {
                 </ul>
               </div>
 
-              <div className="grid grid-cols-2 gap-6 border-t border-[var(--color-border)] pt-6 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-6 border-t border-[var(--color-border)] pt-6 @min-[1024px]/site-footer:grid-cols-4">
                 {FOOTER_GROUPS.map((group) => (
                   <div key={group.id} className="space-y-2.5">
                     <p className="text-[14px] font-semibold text-[var(--color-text-primary)]">
@@ -158,7 +158,7 @@ export function SiteFooter() {
                         <li key={link.href}>
                           <Link
                             href={link.href}
-                            className="inline-flex min-h-[30px] items-center text-[14px] text-[var(--color-text-secondary)] transition-colors duration-150 hover:text-[var(--color-primary)]"
+                            className="inline-flex min-h-[44px] max-w-full items-center text-[14px] text-[var(--color-text-secondary)] transition-colors duration-150 hover:text-[var(--color-primary)]"
                           >
                             {link.label}
                           </Link>
@@ -171,7 +171,7 @@ export function SiteFooter() {
             </div>
 
             {/* Mobile expandable accordion groups */}
-            <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)] md:hidden">
+            <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)] @min-[768px]/site-footer:hidden">
               <div>
                 <button
                   type="button"

@@ -42,9 +42,9 @@ describe("SEO utilities", () => {
     expect(json).toContain("\\u003c/script>");
   });
 
-  it("ensures all 54 published tools and active categories have unique SEO titles and descriptions", () => {
+  it("ensures all 64 published tools and active categories have unique SEO titles and descriptions", () => {
     const published = getPublishedCalculators(CALCULATORS);
-    expect(published).toHaveLength(54);
+    expect(published).toHaveLength(64);
 
     const titles = new Set<string>();
     const descriptions = new Set<string>();

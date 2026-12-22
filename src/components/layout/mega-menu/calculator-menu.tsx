@@ -3,7 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { getToolIconEntry } from "@/config/icons";
 import { getPublishedDiscoverLinks, QUICK_ACCESS_CALCULATOR_IDS } from "@/config/navigation";
 import { CALCULATORS } from "@/data/calculators";
-import { getCalculatorHref, getPublishedCalculators } from "@/lib/validation/registry";
+import { getCalculatorHref, getPublishedCalculators } from "@/lib/published-tools";
 import type { CalculatorDefinition } from "@/types/calculator";
 
 interface CalculatorMenuProps {

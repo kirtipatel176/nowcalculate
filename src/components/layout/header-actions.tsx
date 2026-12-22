@@ -3,10 +3,14 @@
 import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { Bookmark, Globe } from "lucide-react";
-import { SearchDialog } from "@/components/search/search-dialog";
+import dynamic from "next/dynamic";
 import { SearchTrigger } from "@/components/search/search-trigger";
 import { getPublishedLanguages, NAVIGATION_ITEMS } from "@/config/navigation";
 import { useSearchShortcut } from "@/hooks/use-search-shortcut";
+
+const SearchDialog = dynamic(() =>
+  import("@/components/search/search-dialog").then((m) => m.SearchDialog)
+);
 
 export function HeaderActions() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -59,7 +63,7 @@ export function HeaderActions() {
         </button>
       ) : null}
 
-      <SearchDialog isOpen={searchOpen} onClose={closeSearch} />
+      {searchOpen && <SearchDialog isOpen onClose={closeSearch} />}
     </div>
   );
 }
