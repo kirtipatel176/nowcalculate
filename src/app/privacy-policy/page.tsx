@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy | 500tools",
   description:
-    "How 500tools handles browser-local calculator inputs, local storage, hosting logs, and future analytics or advertising disclosures.",
+    "How 500tools handles browser-local calculator inputs, local storage, hosting logs, and optional Google advertising.",
   path: "/privacy-policy",
 });
 
@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
       description="Transparent explanation of how 500tools processes calculator inputs locally in your browser and what technical data may be handled by hosting infrastructure."
       icon="ShieldCheck"
       iconColor="#2563EB"
-      lastUpdated="2026-12-15"
+      lastUpdated="2026-12-22"
       statusNote="Draft for pre-launch review: Operator legal name, contact email, and production hosting/analytics/advertising provider disclosures must be confirmed before final publication."
       toc={[
         { id: "intro", label: "Introduction & scope" },
@@ -49,7 +49,7 @@ export default function PrivacyPolicyPage() {
 
       <PolicySection id="local-storage" title="3. Cookies and browser local storage">
         <p>
-          500tools does not currently set HTTP cookies. Optional browser{" "}
+          500tools does not set its own HTTP cookies. Google may use cookies if you allow ads. Optional browser{" "}
           <code>localStorage</code> is used solely on your device for:
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
             <code>500tools:recent:v1</code> — recently visited calculator identifiers (up to 12)
           </li>
           <li>
-            <code>500tools:preferences:v1</code> — language and measurement system preferences
+            <code>500tools:preferences:v1</code> — language, measurement system and advertising preferences
           </li>
         </ul>
         <p>
@@ -83,14 +83,12 @@ export default function PrivacyPolicyPage() {
 
       <PolicySection id="analytics-ads" title="5. Analytics and advertising services">
         <p>
-          No third-party analytics scripts or advertising networks are currently enabled on
-          500tools. If analytics or advertising services (such as Google AdSense) are enabled in
-          the future, this Privacy Policy and the{" "}
-          <Link href="/cookie-policy" className="text-[var(--color-primary)] hover:underline">
-            Cookie Policy
-          </Link>{" "}
-          will be updated with exact provider disclosures and required regional consent controls
-          prior to activation.
+          If you allow Google AdSense, Google may receive your IP address, page URL, browser
+          information and cookie identifiers to deliver, personalize and measure ads. Read{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" className="underline">
+            how Google uses information from partner sites
+          </a>{" "}
+          or change your choice in <Link href="/cookie-policy#manage" className="underline">Cookie Preferences</Link>.
         </p>
       </PolicySection>
 

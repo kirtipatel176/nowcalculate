@@ -137,7 +137,7 @@ export const LEGAL_NAVIGATION_ITEMS: readonly LegalNavItem[] = [
     group: "legal",
     icon: "Megaphone",
     iconColor: "#9333EA",
-    description: "Current monetization status, editorial independence, and future ad standards.",
+    description: "Current monetization status, editorial independence, and ad standards.",
   },
   {
     id: "accessibility",

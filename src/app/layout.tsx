@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { AdSense } from "@/components/adsense";
 import localFont from "next/font/local";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -28,12 +29,15 @@ export const viewport: Viewport = {
   themeColor: SITE_CONFIG.themeColor,
 };
 
+const adsenseClient = "ca-pub-4477770967729392";
+
 export const metadata: Metadata = {
   ...buildPageMetadata({
     title: `${SITE_CONFIG.name} – Free Online Calculators, Converters & Tools`,
     description: SITE_CONFIG.description,
     path: "/",
   }),
+  other: { "google-adsense-account": adsenseClient },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -63,6 +67,7 @@ export default function RootLayout({
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <SiteFooter />
+        <AdSense client={adsenseClient} />
       </body>
     </html>
   );

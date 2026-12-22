@@ -18,20 +18,18 @@ export default function CookiePolicyPage() {
       description="Clear inventory of browser storage technologies used by 500tools and how you can manage or clear them."
       icon="Cookie"
       iconColor="#EA580C"
-      lastUpdated="2026-12-15"
+      lastUpdated="2026-12-22"
       toc={[
         { id: "status", label: "Current cookie status" },
         { id: "inventory", label: "Browser storage inventory" },
         { id: "manage", label: "Manage preferences" },
-        { id: "future", label: "Future advertising consent" },
+        { id: "future", label: "Advertising cookies" },
       ]}
       relatedIds={["privacy-policy", "advertising-policy", "terms-and-conditions"]}
     >
       <PolicySection id="status" title="1. Current cookie and tracking status">
         <p>
-          500tools does not currently set any first-party or third-party HTTP cookies, and no
-          analytics or advertising cookies are loaded. Essential calculator functionality works
-          without cookies.
+          Calculators work without cookies. Google AdSense is off by default.
         </p>
       </PolicySection>
 
@@ -71,7 +69,7 @@ export default function CookiePolicyPage() {
                 <td className="px-3 py-2 font-mono text-[12.5px]">500tools:preferences:v1</td>
                 <td className="px-3 py-2">First-party</td>
                 <td className="px-3 py-2">Preference</td>
-                <td className="px-3 py-2">Stores language and unit system preferences.</td>
+                <td className="px-3 py-2">Stores language, unit system and advertising preferences.</td>
               </tr>
             </tbody>
           </table>
@@ -82,11 +80,11 @@ export default function CookiePolicyPage() {
         <CookiePreferencesControl />
       </PolicySection>
 
-      <PolicySection id="future" title="4. Future consent controls">
+      <PolicySection id="future" title="4. Advertising cookies">
         <p>
-          If optional analytics or advertising technologies (such as Google AdSense) are introduced
-          in the future, a compliant consent management interface offering accept, reject, and
-          manage-preferences choices will be implemented before loading non-essential scripts.
+          If you opt in, Google may use cookies to deliver, personalize and measure ads.
+          Uncheck the option above to stop future loads. Refresh other open tabs to unload
+          existing scripts. Use your browser settings to delete cookies already stored.
         </p>
       </PolicySection>
     </InformationPageLayout>
